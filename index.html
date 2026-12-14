@@ -3,258 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chameli Devi Group of Institutions, Indore - explore academics, campus life, placements and admissions.">
     <title>Chameli Devi Group of Institutions (CDGI), Indore | NAAC A+ Accredited</title>
     <link rel="icon" type="image/png" href="assets/cdgi-logo.png">
-    
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <!-- Tailwind CSS CDN -->
+    <link rel="stylesheet" href="style.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Plus Jakarta Sans', 'sans-serif'] },
                     colors: {
-                        royal: {
-                            950: '#071024',
-                            900: '#0B1630',
-                            800: '#0F1D3A',
-                            700: '#182C54',
-                        },
-                        saffron: {
-                            400: '#FBBF24',
-                            500: '#F59E0B',
-                            600: '#D97706',
-                        },
-                        cyan: {
-                            400: '#22D3EE',
-                            500: '#06B6D4',
-                        }
+                        royal: { 950: '#071024', 900: '#0B1630', 800: '#0F1D3A', 700: '#182C54' },
+                        saffron: { 400: '#FBBF24', 500: '#F59E0B', 600: '#D97706' },
+                        cyan: { 400: '#22D3EE', 500: '#06B6D4' }
                     },
                     animation: {
                         'float': 'float 6s ease-in-out infinite',
                         'float-delayed': 'float 7s ease-in-out 2.5s infinite',
                         'shimmer': 'shimmer 6s linear infinite',
                         'marquee': 'marquee 28s linear infinite',
-                        'spin-slow': 'spin 22s linear infinite',
+                        'spin-slow': 'spin 22s linear infinite'
                     },
                     keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-14px)' },
-                        },
-                        shimmer: {
-                            '0%': { 'background-position': '0% 50%' },
-                            '50%': { 'background-position': '100% 50%' },
-                            '100%': { 'background-position': '0% 50%' },
-                        },
-                        marquee: {
-                            '0%': { transform: 'translateX(0%)' },
-                            '100%': { transform: 'translateX(-50%)' },
-                        }
+                        float: { '0%, 100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-14px)' } },
+                        shimmer: { '0%': { 'background-position': '0% 50%' }, '50%': { 'background-position': '100% 50%' }, '100%': { 'background-position': '0% 50%' } },
+                        marquee: { '0%': { transform: 'translateX(0%)' }, '100%': { transform: 'translateX(-50%)' } }
                     }
                 }
             }
-        }
+        };
     </script>
-
-    <!-- Custom CSS for Special Effects, 3D Tilt Spotlight, Marquee & Scroll Reveals -->
-    <style>
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 10px; }
-        ::-webkit-scrollbar-track { background: #071024; }
-        ::-webkit-scrollbar-thumb {
-            background: #182C54;
-            border-radius: 9999px;
-            border: 2px solid #071024;
-        }
-        ::-webkit-scrollbar-thumb:hover { background: #F59E0B; }
-
-        /* Glassmorphism Surfaces */
-        .glass-header {
-            background: rgba(7, 16, 36, 0.82);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .glass-panel {
-            background: rgba(15, 29, 58, 0.65);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-        }
-
-        /* Animated Gradient Text Shimmer */
-        .text-shimmer {
-            background: linear-gradient(90deg, #FBBF24, #F59E0B, #22D3EE, #FBBF24);
-            background-size: 250% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: shimmer 6s linear infinite;
-        }
-
-        /* 3D Tilt & Radial Cursor Spotlight Cards */
-        .tilt-card {
-            position: relative;
-            transform-style: preserve-3d;
-            transition: transform 0.18s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
-            overflow: hidden;
-        }
-        .tilt-card::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(
-                550px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-                rgba(245, 158, 11, 0.16),
-                rgba(6, 182, 212, 0.08) 40%,
-                transparent 80%
-            );
-            opacity: 0;
-            transition: opacity 0.35s ease;
-            pointer-events: none;
-            z-index: 1;
-        }
-        .tilt-card:hover::before {
-            opacity: 1;
-        }
-
-        /* Infinite Marquee Pause on Hover */
-        .marquee-wrapper:hover .animate-marquee {
-            animation-play-state: paused;
-        }
-
-        /* Scroll-Reveal Animations */
-        .reveal {
-            opacity: 0;
-            transform: translateY(28px);
-            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Modal Transitions */
-        .modal-backdrop {
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-        }
-        .modal-backdrop.open {
-            opacity: 1;
-            pointer-events: auto;
-        }
-        .modal-box {
-            transform: scale(0.94) translateY(16px);
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .modal-backdrop.open .modal-box {
-            transform: scale(1) translateY(0);
-        }
-    </style>
 </head>
 <body class="bg-royal-950 text-slate-100 font-sans antialiased overflow-x-hidden selection:bg-saffron-400 selection:text-royal-950">
-
-    <!-- =====================================================================
-         1. STICKY GLASSMORPHISM HEADER & NAVIGATION
-    ====================================================================== -->
-    <header class="fixed top-0 inset-x-0 z-50 glass-header">
-        <!-- Top Accreditation & Helpline Strip -->
-        <div class="hidden md:block bg-royal-900/90 border-b border-white/5 text-xs text-slate-300">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between">
-                <div class="flex items-center gap-4">
-                    <span class="inline-flex items-center gap-1.5 text-saffron-400 font-semibold">
-                        <i class="fa-solid fa-certificate"></i> NAAC 'A+' Accredited Institute
-                    </span>
-                    <span class="text-white/20">|</span>
-                    <span>Approved by AICTE, PCI & BCI • Affiliated to RGPV & DAVV</span>
-                </div>
-                <div class="flex items-center gap-5">
-                    <span><i class="fa-solid fa-location-dot text-cyan-400 mr-1"></i> Khandwa Road, Indore (M.P.)</span>
-                    <a href="tel:+918878339258" class="hover:text-saffron-400 transition-colors">
-                        <i class="fa-solid fa-phone text-saffron-400 mr-1"></i> T&P Cell: +91 88783 39258
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Main Nav Bar -->
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <!-- CDGI Brand Emblem -->
-                <a href="#home" class="flex items-center gap-3.5 group focus:outline-none">
-                    <div class="w-14 h-14 rounded-xl overflow-hidden bg-white/5 flex items-center justify-center shadow-lg shadow-saffron-500/10 group-hover:scale-105 transition-transform">
-                        <img src="assets/cdgi-logo.png" alt="Chameli Devi Group of Institutions logo" class="w-full h-full object-contain">
-                    </div>
-                    <div>
-                        <span class="font-display font-extrabold text-base sm:text-lg text-white tracking-tight block leading-tight">
-                            Chameli Devi Group of Institutions
-                        </span>
-                        <span class="text-[11px] font-semibold uppercase tracking-widest text-cyan-400 block">
-                            Indore • Estd. 2006 • NAAC A+
-                        </span>
-                    </div>
-                </a>
-
-                <!-- Desktop Links -->
-                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-200">
-                    <a href="#institutes" class="hover:text-saffron-400 transition-colors">Institutes</a>
-                    <a href="#programs" class="hover:text-saffron-400 transition-colors">Programs</a>
-                    <a href="#placements" class="hover:text-saffron-400 transition-colors">Placements</a>
-                    <a href="#campus" class="hover:text-saffron-400 transition-colors">Campus Life</a>
-                    <a href="#scholarships" class="hover:text-saffron-400 transition-colors">Scholarships</a>
-                </nav>
-
-                <!-- Desktop Action Buttons -->
-                <div class="hidden lg:flex items-center gap-3.5">
-                    <button onclick="openTourModal()" class="px-4 py-2.5 rounded-xl border border-white/15 hover:border-cyan-400/50 hover:bg-white/5 text-xs font-semibold text-cyan-300 transition-all cursor-pointer flex items-center gap-2">
-                        <i class="fa-solid fa-street-view"></i> Campus Tour
-                    </button>
-                    <button onclick="openApplyModal()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-saffron-400 to-saffron-500 hover:from-saffron-300 hover:to-saffron-400 text-royal-950 font-display font-bold text-sm shadow-lg shadow-saffron-500/25 transform hover:-translate-y-0.5 transition-all cursor-pointer">
-                        Apply Now <i class="fa-solid fa-arrow-right ml-1 text-xs"></i>
-                    </button>
-                </div>
-
-                <!-- Mobile Menu Toggle -->
-                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-3 rounded-xl text-slate-200 hover:bg-white/10 transition-colors">
-                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
-                </button>
-            </div>
-        </div>
-
-        <!-- Mobile Dropdown Drawer -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-royal-900/95 backdrop-blur-xl border-t border-white/10 px-4 pt-3 pb-6 space-y-2">
-            <a href="#institutes" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-saffron-400">4 Constituent Institutes</a>
-            <a href="#programs" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-saffron-400">Course Explorer</a>
-            <a href="#placements" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-saffron-400">Placements & Recruiters</a>
-            <a href="#campus" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-saffron-400">Campus Infrastructure</a>
-            <a href="#scholarships" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-saffron-400">Scholarships & Admissions</a>
-            <div class="pt-3 flex flex-col sm:flex-row gap-3">
-                <button onclick="openTourModal()" class="w-full py-3 rounded-xl border border-cyan-400/40 text-cyan-300 font-semibold text-sm cursor-pointer">
-                    <i class="fa-solid fa-street-view mr-1.5"></i> Virtual Campus Tour
-                </button>
-                <button onclick="openApplyModal()" class="w-full py-3 rounded-xl bg-saffron-400 text-royal-950 font-bold text-sm cursor-pointer">
-                    Apply for Admission <i class="fa-solid fa-arrow-right ml-1"></i>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- =====================================================================
-         2. INTERACTIVE PARTICLE CONSTELLATION & CURSOR-REACTIVE HERO SECTION
-    ====================================================================== -->
-    <section id="home" class="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden bg-royal-950">
+    <div data-component="header"></div>
+    <main><section id="home" class="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden bg-royal-950">
         <!-- HTML5 Canvas Particle Constellation Background -->
         <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
@@ -284,7 +71,7 @@
 
                     <!-- Action Buttons -->
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                        <a href="#programs" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-saffron-400 to-saffron-500 hover:from-saffron-300 hover:to-saffron-400 text-royal-950 font-display font-bold text-base shadow-xl shadow-saffron-500/25 transform hover:-translate-y-1 transition-all flex items-center justify-center gap-2.5">
+                        <a href="programs.html" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-saffron-400 to-saffron-500 hover:from-saffron-300 hover:to-saffron-400 text-royal-950 font-display font-bold text-base shadow-xl shadow-saffron-500/25 transform hover:-translate-y-1 transition-all flex items-center justify-center gap-2.5">
                             <span>Explore 20+ Programs</span>
                             <i class="fa-solid fa-compass"></i>
                         </a>
@@ -362,37 +149,29 @@
         </div>
     </section>
 
-    <!-- =====================================================================
-         3. INFINITE MARQUEE TICKER (TOP RECRUITERS & ACCREDITATIONS)
-    ====================================================================== -->
-    <div class="marquee-wrapper bg-royal-900 border-y border-white/10 py-4 overflow-hidden relative">
+    <div class="marquee-wrapper bg-royal-900 border-y border-white/10 py-4 overflow-hidden relative" aria-label="Accreditations and recruiters">
         <div class="flex whitespace-nowrap animate-marquee gap-10 items-center text-sm font-display font-bold tracking-wide text-slate-300">
-            <!-- Set 1 -->
             <span class="flex items-center gap-2 text-saffron-400"><i class="fa-solid fa-star"></i> NAAC 'A+' ACCREDITED</span>
             <span class="flex items-center gap-2"><i class="fa-solid fa-building-columns text-cyan-400"></i> INFOSYS</span>
             <span class="flex items-center gap-2"><i class="fa-solid fa-microchip text-saffron-400"></i> TATA CONSULTANCY SERVICES (TCS)</span>
             <span class="flex items-center gap-2"><i class="fa-solid fa-globe text-cyan-400"></i> WIPRO</span>
             <span class="flex items-center gap-2"><i class="fa-solid fa-code text-saffron-400"></i> COGNIZANT</span>
             <span class="flex items-center gap-2"><i class="fa-solid fa-network-wired text-cyan-400"></i> CAPGEMINI</span>
-            <span class="flex items-center gap-2"><i class="fa-solid fa-helmet-safety text-saffron-400"></i> LARSEN & TOUBRO (L&T)</span>
+            <span class="flex items-center gap-2"><i class="fa-solid fa-helmet-safety text-saffron-400"></i> LARSEN &amp; TOUBRO (L&amp;T)</span>
             <span class="flex items-center gap-2"><i class="fa-brands fa-microsoft text-cyan-400"></i> MICROSOFT STUDENT COMMUNITY - CDGI</span>
             <span class="flex items-center gap-2"><i class="fa-solid fa-laptop-code text-saffron-400"></i> ZENSAR ESD PROGRAMME</span>
-            <!-- Set 2 (Duplicate for seamless infinite loop) -->
-            <span class="flex items-center gap-2 text-saffron-400"><i class="fa-solid fa-star"></i> NAAC 'A+' ACCREDITED</span>
-            <span class="flex items-center gap-2"><i class="fa-solid fa-building-columns text-cyan-400"></i> INFOSYS</span>
-            <span class="flex items-center gap-2"><i class="fa-solid fa-microchip text-saffron-400"></i> TATA CONSULTANCY SERVICES (TCS)</span>
-            <span class="flex items-center gap-2"><i class="fa-solid fa-globe text-cyan-400"></i> WIPRO</span>
-            <span class="flex items-center gap-2"><i class="fa-solid fa-code text-saffron-400"></i> COGNIZANT</span>
-            <span class="flex items-center gap-2"><i class="fa-solid fa-network-wired text-cyan-400"></i> CAPGEMINI</span>
-            <span class="flex items-center gap-2"><i class="fa-solid fa-helmet-safety text-saffron-400"></i> LARSEN & TOUBRO (L&T)</span>
-            <span class="flex items-center gap-2"><i class="fa-brands fa-microsoft text-cyan-400"></i> MICROSOFT STUDENT COMMUNITY - CDGI</span>
-            <span class="flex items-center gap-2"><i class="fa-solid fa-laptop-code text-saffron-400"></i> ZENSAR ESD PROGRAMME</span>
+            <span aria-hidden="true" class="flex items-center gap-2 text-saffron-400"><i class="fa-solid fa-star"></i> NAAC 'A+' ACCREDITED</span>
+            <span aria-hidden="true" class="flex items-center gap-2"><i class="fa-solid fa-building-columns text-cyan-400"></i> INFOSYS</span>
+            <span aria-hidden="true" class="flex items-center gap-2"><i class="fa-solid fa-microchip text-saffron-400"></i> TATA CONSULTANCY SERVICES (TCS)</span>
+            <span aria-hidden="true" class="flex items-center gap-2"><i class="fa-solid fa-globe text-cyan-400"></i> WIPRO</span>
+            <span aria-hidden="true" class="flex items-center gap-2"><i class="fa-solid fa-code text-saffron-400"></i> COGNIZANT</span>
+            <span aria-hidden="true" class="flex items-center gap-2"><i class="fa-solid fa-network-wired text-cyan-400"></i> CAPGEMINI</span>
+            <span aria-hidden="true" class="flex items-center gap-2"><i class="fa-solid fa-helmet-safety text-saffron-400"></i> LARSEN &amp; TOUBRO (L&amp;T)</span>
+            <span aria-hidden="true" class="flex items-center gap-2"><i class="fa-brands fa-microsoft text-cyan-400"></i> MICROSOFT STUDENT COMMUNITY - CDGI</span>
+            <span aria-hidden="true" class="flex items-center gap-2"><i class="fa-solid fa-laptop-code text-saffron-400"></i> ZENSAR ESD PROGRAMME</span>
         </div>
     </div>
 
-    <!-- =====================================================================
-         4. ANIMATED INSTITUTIONAL MILESTONES & STATS COUNTERS
-    ====================================================================== -->
     <section id="milestones" class="py-16 sm:py-20 bg-royal-950 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-6">
@@ -449,1181 +228,157 @@
         </div>
     </section>
 
-    <!-- =====================================================================
-         5. FOUR SPECIALIZED CONSTITUENT INSTITUTES (3D TILT SPOTLIGHT CARDS)
-    ====================================================================== -->
-    <section id="institutes" class="py-20 sm:py-24 bg-royal-900 relative overflow-hidden">
+    <section class="py-20 sm:py-24 bg-royal-900 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-                <span class="inline-block px-3.5 py-1.5 rounded-full bg-saffron-400/15 text-saffron-400 font-semibold text-xs uppercase tracking-wider mb-3">
-                    Academic Ecosystem
-                </span>
-                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
-                    Four Specialized Constituent Institutes
-                </h2>
-                <p class="mt-4 text-slate-300 text-sm sm:text-base">
-                    Hover over each constituent institute card to interact with our 3D spotlight surface and jump directly to its degree programs.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
-                
-                <!-- Institute 1: CDGI Engineering & Technology -->
-                <div class="tilt-card reveal glass-panel rounded-3xl p-7 sm:p-8 border border-white/10 hover:border-saffron-400/50 flex flex-col justify-between">
-                    <div class="relative z-10">
-                        <div class="flex items-center justify-between mb-5">
-                            <span class="px-3 py-1 rounded-full bg-saffron-400/15 text-saffron-400 text-xs font-bold">AICTE & RGPV Affiliated</span>
-                            <div class="w-12 h-12 rounded-2xl bg-saffron-400/20 text-saffron-400 flex items-center justify-center text-xl">
-                                <i class="fa-solid fa-microchip"></i>
-                            </div>
-                        </div>
-                        <h3 class="font-display font-extrabold text-2xl text-white">
-                            Chameli Devi Group of Institutions (CDGI)
-                        </h3>
-                        <p class="text-xs font-semibold text-cyan-400 uppercase tracking-wider mt-1">School of Engineering & Technology</p>
-                        <p class="text-sm text-slate-300 mt-4 leading-relaxed">
-                            Flagship engineering institute offering <strong>B.Tech</strong> in CSE, IT, AI & Data Science, AI & Machine Learning, Electronics & Communication (ECE), Mechanical, and Civil Engineering, alongside <strong>M.Tech (CSE & Data Science)</strong> and <strong>MCA</strong>.
-                        </p>
-                    </div>
-                    <div class="relative z-10 mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
-                        <button onclick="filterAndScroll('engineering')" class="text-sm font-display font-bold text-saffron-400 hover:text-saffron-300 inline-flex items-center gap-2 cursor-pointer">
-                            <span>View Engineering Courses</span> <i class="fa-solid fa-arrow-right text-xs"></i>
-                        </button>
-                        <span class="text-xs text-slate-400">JEE Main / MP DTE</span>
-                    </div>
-                </div>
-
-                <!-- Institute 2: CDIP Pharmacy -->
-                <div class="tilt-card reveal glass-panel rounded-3xl p-7 sm:p-8 border border-white/10 hover:border-cyan-400/50 flex flex-col justify-between" style="transition-delay: 100ms;">
-                    <div class="relative z-10">
-                        <div class="flex items-center justify-between mb-5">
-                            <span class="px-3 py-1 rounded-full bg-cyan-400/15 text-cyan-300 text-xs font-bold">PCI Approved & RGPV</span>
-                            <div class="w-12 h-12 rounded-2xl bg-cyan-400/20 text-cyan-400 flex items-center justify-center text-xl">
-                                <i class="fa-solid fa-flask-vial"></i>
-                            </div>
-                        </div>
-                        <h3 class="font-display font-extrabold text-2xl text-white">
-                            Chameli Devi Institute of Pharmacy (CDIP)
-                        </h3>
-                        <p class="text-xs font-semibold text-saffron-400 uppercase tracking-wider mt-1">Pharmaceutical Sciences & Drug Research</p>
-                        <p class="text-sm text-slate-300 mt-4 leading-relaxed">
-                            Approved by the Pharmacy Council of India (PCI), equipped with modern pharmacology, pharmaceutics, and analytical instrumentation labs offering <strong>D.Pharma</strong>, <strong>B.Pharma</strong>, and <strong>M.Pharma (Pharmaceutics)</strong>.
-                        </p>
-                    </div>
-                    <div class="relative z-10 mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
-                        <button onclick="filterAndScroll('pharmacy')" class="text-sm font-display font-bold text-cyan-400 hover:text-cyan-300 inline-flex items-center gap-2 cursor-pointer">
-                            <span>View Pharmacy Courses</span> <i class="fa-solid fa-arrow-right text-xs"></i>
-                        </button>
-                        <span class="text-xs text-slate-400">GPAT / Merit Pathway</span>
-                    </div>
-                </div>
-
-                <!-- Institute 3: CDIPS Professional Studies -->
-                <div class="tilt-card reveal glass-panel rounded-3xl p-7 sm:p-8 border border-white/10 hover:border-saffron-400/50 flex flex-col justify-between" style="transition-delay: 200ms;">
-                    <div class="relative z-10">
-                        <div class="flex items-center justify-between mb-5">
-                            <span class="px-3 py-1 rounded-full bg-saffron-400/15 text-saffron-400 text-xs font-bold">AICTE & DAVV Indore</span>
-                            <div class="w-12 h-12 rounded-2xl bg-saffron-400/20 text-saffron-400 flex items-center justify-center text-xl">
-                                <i class="fa-solid fa-chart-line"></i>
-                            </div>
-                        </div>
-                        <h3 class="font-display font-extrabold text-2xl text-white">
-                            Chameli Devi Institute of Professional Studies (CDIPS)
-                        </h3>
-                        <p class="text-xs font-semibold text-cyan-400 uppercase tracking-wider mt-1">Management, Commerce & Computer Applications</p>
-                        <p class="text-sm text-slate-300 mt-4 leading-relaxed">
-                            Affiliated with Devi Ahilya Vishwavidyalaya (DAVV), Indore, cultivating corporate leaders and entrepreneurs through <strong>BBA (General & Foreign Trade)</strong>, <strong>BCA</strong>, <strong>B.Com</strong>, and <strong>MBA (Full-Time, Marketing, Financial Administration)</strong>.
-                        </p>
-                    </div>
-                    <div class="relative z-10 mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
-                        <button onclick="filterAndScroll('management')" class="text-sm font-display font-bold text-saffron-400 hover:text-saffron-300 inline-flex items-center gap-2 cursor-pointer">
-                            <span>View Management & IT Courses</span> <i class="fa-solid fa-arrow-right text-xs"></i>
-                        </button>
-                        <span class="text-xs text-slate-400">CMAT / DAVV CET / Merit</span>
-                    </div>
-                </div>
-
-                <!-- Institute 4: CDIL Law -->
-                <div class="tilt-card reveal glass-panel rounded-3xl p-7 sm:p-8 border border-white/10 hover:border-cyan-400/50 flex flex-col justify-between" style="transition-delay: 300ms;">
-                    <div class="relative z-10">
-                        <div class="flex items-center justify-between mb-5">
-                            <span class="px-3 py-1 rounded-full bg-cyan-400/15 text-cyan-300 text-xs font-bold">BCI Approved & DAVV</span>
-                            <div class="w-12 h-12 rounded-2xl bg-cyan-400/20 text-cyan-400 flex items-center justify-center text-xl">
-                                <i class="fa-solid fa-scale-balanced"></i>
-                            </div>
-                        </div>
-                        <h3 class="font-display font-extrabold text-2xl text-white">
-                            Chameli Devi Institute of Law (CDIL)
-                        </h3>
-                        <p class="text-xs font-semibold text-saffron-400 uppercase tracking-wider mt-1">Legal Studies, Moot Court & Constitutional Research</p>
-                        <p class="text-sm text-slate-300 mt-4 leading-relaxed">
-                            Approved by the Bar Council of India (BCI) with dedicated Moot Court halls and legal aid clinics, offering <strong>LL.B. Hons (3 Years)</strong>, integrated <strong>B.A. LL.B. Hons (5 Years)</strong>, <strong>B.B.A. LL.B. Hons (5 Years)</strong>, and <strong>LL.M.</strong>
-                        </p>
-                    </div>
-                    <div class="relative z-10 mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
-                        <button onclick="filterAndScroll('law')" class="text-sm font-display font-bold text-cyan-400 hover:text-cyan-300 inline-flex items-center gap-2 cursor-pointer">
-                            <span>View Law Programs</span> <i class="fa-solid fa-arrow-right text-xs"></i>
-                        </button>
-                        <span class="text-xs text-slate-400">CLAT / Merit Admission</span>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- =====================================================================
-         6. INTERACTIVE COURSE EXPLORER (FILTER TABS + LIVE SEARCH + MODAL)
-    ====================================================================== -->
-    <section id="programs" class="py-20 sm:py-28 bg-royal-950 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <!-- Header -->
-            <div class="text-center max-w-3xl mx-auto reveal">
-                <span class="inline-block px-3.5 py-1.5 rounded-full bg-cyan-400/15 text-cyan-300 font-semibold text-xs uppercase tracking-wider mb-3">
-                    Interactive Course Explorer
-                </span>
-                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
-                    Discover Your Degree at CDGI Indore
-                </h2>
-                <p class="mt-4 text-slate-300 text-sm sm:text-base">
-                    Filter by constituent stream or search by keyword (e.g., "AI", "Pharma", "MBA", "LLB") to view syllabus highlights, eligibility, and admission pathways.
-                </p>
-            </div>
-
-            <!-- Filter Tabs & Live Search Bar -->
-            <div class="mt-10 flex flex-col lg:flex-row items-center justify-between gap-4 reveal">
-                <!-- Stream Tabs -->
-                <div id="course-tabs" class="flex flex-wrap items-center justify-center gap-2">
-                    <button data-stream="all" class="stream-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-saffron-400 text-royal-950 shadow-lg shadow-saffron-500/20 cursor-pointer transition-all">
-                        All Programs
-                    </button>
-                    <button data-stream="engineering" class="stream-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-slate-200 hover:text-white cursor-pointer transition-all">
-                        Engineering (CDGI)
-                    </button>
-                    <button data-stream="pharmacy" class="stream-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-slate-200 hover:text-white cursor-pointer transition-all">
-                        Pharmacy (CDIP)
-                    </button>
-                    <button data-stream="management" class="stream-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-slate-200 hover:text-white cursor-pointer transition-all">
-                        Management & Commerce (CDIPS)
-                    </button>
-                    <button data-stream="law" class="stream-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-slate-200 hover:text-white cursor-pointer transition-all">
-                        Law (CDIL)
-                    </button>
-                </div>
-
-                <!-- Search Input -->
-                <div class="relative w-full lg:w-72">
-                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                    <input 
-                        type="text" 
-                        id="course-search" 
-                        placeholder="Search B.Tech, MBA, B.Pharma..." 
-                        class="w-full pl-10 pr-4 py-2.5 rounded-xl glass-panel text-sm text-white placeholder-slate-400 focus:outline-none focus:border-saffron-400"
-                    >
-                </div>
-            </div>
-
-            <!-- Dynamic Courses Grid -->
-            <div id="courses-grid" class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Populated dynamically via JavaScript -->
-            </div>
-
-            <!-- Empty Search State -->
-            <div id="no-courses-msg" class="hidden text-center py-12 glass-panel rounded-3xl mt-8">
-                <i class="fa-solid fa-folder-open text-3xl text-saffron-400 mb-3"></i>
-                <p class="font-display font-bold text-lg text-white">No matching programs found</p>
-                <p class="text-sm text-slate-400 mt-1">Try clearing your search term or selecting "All Programs".</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- =====================================================================
-         7. PLACEMENTS, INDUSTRY ALLIANCES & ENTREPRENEURSHIP CELL
-    ====================================================================== -->
-    <section id="placements" class="py-20 sm:py-28 bg-royal-900 border-y border-white/10 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
-                <!-- Left Column: T&P Highlights & Recruiter Ecosystem -->
-                <div class="lg:col-span-7 space-y-6 reveal">
-                    <span class="inline-block px-3.5 py-1.5 rounded-full bg-saffron-400/15 text-saffron-400 font-semibold text-xs uppercase tracking-wider">
-                        Career Development & Corporate Relations
-                    </span>
-                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
-                        7,000+ Placements & 10,000+ Hours of Industry Readiness Training
-                    </h2>
-                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                        CDGI's dedicated Training & Placement Cell bridges academia and global industry—delivering a consistent <strong class="text-saffron-400">70–75% placement rate</strong> alongside <strong class="text-cyan-400">20–25% entrepreneurship & startup incubation</strong> support.
-                    </p>
-
-                    <!-- Special Training Initiatives -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                        <div class="glass-panel rounded-2xl p-5 border border-white/10">
-                            <div class="flex items-center gap-3 mb-2">
-                                <div class="w-9 h-9 rounded-xl bg-cyan-400/20 text-cyan-400 flex items-center justify-center">
-                                    <i class="fa-solid fa-laptop-code"></i>
-                                </div>
-                                <h4 class="font-display font-bold text-white text-base">Zensar ESD Programme</h4>
-                            </div>
-                            <p class="text-xs text-slate-300 leading-relaxed">
-                                Employability Skill Development certification in Core Java, SQL, Python, and Agile corporate workflows.
-                            </p>
-                        </div>
-
-                        <div class="glass-panel rounded-2xl p-5 border border-white/10">
-                            <div class="flex items-center gap-3 mb-2">
-                                <div class="w-9 h-9 rounded-xl bg-saffron-400/20 text-saffron-400 flex items-center justify-center">
-                                    <i class="fa-brands fa-microsoft"></i>
-                                </div>
-                                <h4 class="font-display font-bold text-white text-base">Microsoft Student Community</h4>
-                            </div>
-                            <p class="text-xs text-slate-300 leading-relaxed">
-                                Active campus chapter hosting cloud hackathons, Azure workshops, and peer-to-peer coding bootcamps.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Top Recruiters Pills -->
-                    <div>
-                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Premier Corporate Recruiters (230+ Annually)</p>
-                        <div class="flex flex-wrap gap-2.5">
-                            <span class="px-4 py-2 rounded-xl bg-royal-950 border border-white/10 text-sm font-bold text-white">Infosys</span>
-                            <span class="px-4 py-2 rounded-xl bg-royal-950 border border-white/10 text-sm font-bold text-white">TCS</span>
-                            <span class="px-4 py-2 rounded-xl bg-royal-950 border border-white/10 text-sm font-bold text-white">Wipro</span>
-                            <span class="px-4 py-2 rounded-xl bg-royal-950 border border-white/10 text-sm font-bold text-white">Cognizant</span>
-                            <span class="px-4 py-2 rounded-xl bg-royal-950 border border-white/10 text-sm font-bold text-white">Capgemini</span>
-                            <span class="px-4 py-2 rounded-xl bg-royal-950 border border-white/10 text-sm font-bold text-white">L&T</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Column: T&P Head Contact Card & Outcome Breakdown -->
-                <div class="lg:col-span-5 reveal">
-                    <div class="tilt-card glass-panel rounded-3xl p-7 sm:p-8 border border-saffron-400/30 shadow-2xl space-y-6">
-                        <div class="relative z-10">
-                            <span class="px-3 py-1 rounded-full bg-saffron-400 text-royal-950 text-xs font-extrabold uppercase">Corporate & Placement Desk</span>
-                            <h3 class="font-display font-extrabold text-2xl text-white mt-3">Training & Placement Cell</h3>
-                            <p class="text-sm text-slate-300 mt-1">Connect directly with our Corporate Relations leadership for campus drives and internships.</p>
-                        </div>
-
-                        <!-- Head of T&P Profile -->
-                        <div class="relative z-10 p-4 rounded-2xl bg-royal-950/80 border border-white/10 flex items-center gap-4">
-                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-saffron-400 to-amber-600 text-royal-950 font-display font-extrabold text-xl flex items-center justify-center flex-shrink-0">
-                                BD
-                            </div>
-                            <div>
-                                <p class="font-display font-bold text-white text-lg">Mr. Biplab Dey</p>
-                                <p class="text-xs text-cyan-400 font-semibold">Head, Training & Placement Cell</p>
-                                <div class="mt-2 space-y-1 text-xs text-slate-300">
-                                    <p><i class="fa-solid fa-phone text-saffron-400 mr-1.5"></i> +91 88783 39258</p>
-                                    <p><i class="fa-solid fa-envelope text-saffron-400 mr-1.5"></i> head.placement@cdgi.edu.in</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Student Career Pathways Progress Bars -->
-                        <div class="relative z-10 space-y-3">
-                            <div>
-                                <div class="flex justify-between text-xs font-semibold mb-1">
-                                    <span class="text-slate-200">Campus Corporate Placements</span>
-                                    <span class="text-saffron-400">70 – 75%</span>
-                                </div>
-                                <div class="w-full h-2.5 rounded-full bg-royal-950 overflow-hidden">
-                                    <div class="h-full bg-gradient-to-r from-saffron-400 to-amber-500 rounded-full" style="width: 74%"></div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="flex justify-between text-xs font-semibold mb-1">
-                                    <span class="text-slate-200">Entrepreneurship & Startup Incubation</span>
-                                    <span class="text-cyan-400">20 – 25%</span>
-                                </div>
-                                <div class="w-full h-2.5 rounded-full bg-royal-950 overflow-hidden">
-                                    <div class="h-full bg-gradient-to-r from-cyan-400 to-teal-400 rounded-full" style="width: 24%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- =====================================================================
-         8. CAMPUS INFRASTRUCTURE & STUDENT LIFE SHOWCASE
-    ====================================================================== -->
-    <section id="campus" class="py-20 sm:py-28 bg-royal-950 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-14 gap-6 reveal">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10 reveal">
                 <div class="max-w-2xl">
-                    <span class="inline-block px-3.5 py-1.5 rounded-full bg-cyan-400/15 text-cyan-300 font-semibold text-xs uppercase tracking-wider mb-3">
-                        World-Class Campus Infrastructure
-                    </span>
-                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
-                        Designed for Holistic Learning, Sports & Living
-                    </h2>
+                    <span class="inline-block px-3.5 py-1.5 rounded-full bg-saffron-400/15 text-saffron-400 font-semibold text-xs uppercase tracking-wider mb-3">Academic Ecosystem</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">Four institutes. One future-focused campus.</h2>
+                    <p class="mt-3 text-sm sm:text-base text-slate-300">Choose a pathway across engineering, pharmacy, management, commerce, and law.</p>
                 </div>
-                <button onclick="openTourModal()" class="self-start lg:self-end px-6 py-3 rounded-2xl glass-panel hover:bg-white/10 text-saffron-400 font-display font-bold text-sm border border-saffron-400/30 flex items-center gap-2 cursor-pointer">
-                    <i class="fa-solid fa-vr-cardboard"></i> Launch Interactive Campus Tour
-                </button>
+                <a href="institutes.html" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-saffron-400/40 text-saffron-300 hover:bg-saffron-400/10 font-bold text-sm transition-colors whitespace-nowrap">View All Institutes <i class="fa-solid fa-arrow-right text-xs"></i></a>
             </div>
-
-            <!-- Infrastructure Bento Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                
-                <!-- Card 1: Central Library -->
-                <div class="tilt-card reveal glass-panel rounded-3xl p-6 border border-white/10">
-                    <div class="w-12 h-12 rounded-2xl bg-saffron-400/20 text-saffron-400 flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-book-open"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-white">Central Digital Library</h3>
-                    <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                        Over <strong class="text-saffron-400">29,526+ volumes</strong>, 5,768+ titles, and subscriptions to national & international e-journals with quiet digital reading halls.
-                    </p>
-                </div>
-
-                <!-- Card 2: Swimming Pool & Gym -->
-                <div class="tilt-card reveal glass-panel rounded-3xl p-6 border border-white/10" style="transition-delay: 80ms;">
-                    <div class="w-12 h-12 rounded-2xl bg-cyan-400/20 text-cyan-400 flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-person-swimming"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-white">Swimming Pool, Jacuzzi & Gym</h3>
-                    <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                        Olympic-standard swimming pool with Jacuzzi facility alongside a modern cardio & strength fitness gymnasium for students.
-                    </p>
-                </div>
-
-                <!-- Card 3: Outdoor & Indoor Sports -->
-                <div class="tilt-card reveal glass-panel rounded-3xl p-6 border border-white/10" style="transition-delay: 160ms;">
-                    <div class="w-12 h-12 rounded-2xl bg-saffron-400/20 text-saffron-400 flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-futbol"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-white">Outdoor & Indoor Arenas</h3>
-                    <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                        Full-size Cricket & Football grounds plus indoor courts for Badminton, Table Tennis, Snooker, and Chess tournaments.
-                    </p>
-                </div>
-
-                <!-- Card 4: Hostels & Transport -->
-                <div class="tilt-card reveal glass-panel rounded-3xl p-6 border border-white/10" style="transition-delay: 240ms;">
-                    <div class="w-12 h-12 rounded-2xl bg-cyan-400/20 text-cyan-400 flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-bus"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-white">Hostels & Indore Bus Fleet</h3>
-                    <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                        Separate secure Boys & Girls in-campus hostels, 24/7 Wi-Fi, UCO Bank ATM, Health Center, Auditorium, and multi-route Indore city buses.
-                    </p>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- =====================================================================
-         9. SCHOLARSHIPS & ADMISSION PATHWAYS SECTION
-    ====================================================================== -->
-    <section id="scholarships" class="py-20 sm:py-24 bg-royal-900 border-t border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
-                <span class="inline-block px-3.5 py-1.5 rounded-full bg-saffron-400/15 text-saffron-400 font-semibold text-xs uppercase tracking-wider mb-3">
-                    Financial Aid & Admissions
-                </span>
-                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
-                    Scholarships & Admission Pathways
-                </h2>
-                <p class="mt-3 text-slate-300 text-sm sm:text-base">
-                    CDGI rewards academic excellence and ensures financial accessibility through institutional tuition waivers and government schemes.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-                
-                <!-- Scholarship 1 -->
-                <div class="reveal glass-panel rounded-3xl p-7 border border-saffron-400/30 flex flex-col justify-between">
-                    <div>
-                        <span class="px-3 py-1 rounded-full bg-saffron-400 text-royal-950 text-xs font-extrabold">Up to 50% Waiver</span>
-                        <h3 class="font-display font-bold text-xl text-white mt-4">Merit-Based Tuition Scholarship</h3>
-                        <p class="text-sm text-slate-300 mt-2.5 leading-relaxed">
-                            Awarded to high-achieving applicants based on Class XII board percentages, JEE Main percentiles, CMAT, or CLAT ranks.
-                        </p>
-                    </div>
-                    <button onclick="openApplyModal()" class="mt-6 text-sm font-bold text-saffron-400 hover:text-saffron-300 inline-flex items-center gap-2 cursor-pointer">
-                        <span>Check Eligibility</span> <i class="fa-solid fa-arrow-right text-xs"></i>
-                    </button>
-                </div>
-
-                <!-- Scholarship 2 -->
-                <div class="reveal glass-panel rounded-3xl p-7 border border-cyan-400/30 flex flex-col justify-between" style="transition-delay: 100ms;">
-                    <div>
-                        <span class="px-3 py-1 rounded-full bg-cyan-400 text-royal-950 text-xs font-extrabold">Up to 75% Waiver</span>
-                        <h3 class="font-display font-bold text-xl text-white mt-4">EWS & Financial Support Grant</h3>
-                        <p class="text-sm text-slate-300 mt-2.5 leading-relaxed">
-                            Substantial institutional tuition fee concessions for meritorious students from Economically Weaker Sections (EWS).
-                        </p>
-                    </div>
-                    <button onclick="openApplyModal()" class="mt-6 text-sm font-bold text-cyan-400 hover:text-cyan-300 inline-flex items-center gap-2 cursor-pointer">
-                        <span>Apply for EWS Grant</span> <i class="fa-solid fa-arrow-right text-xs"></i>
-                    </button>
-                </div>
-
-                <!-- Scholarship 3 -->
-                <div class="reveal glass-panel rounded-3xl p-7 border border-white/15 flex flex-col justify-between" style="transition-delay: 200ms;">
-                    <div>
-                        <span class="px-3 py-1 rounded-full bg-white/15 text-white text-xs font-extrabold">Govt. Schemes</span>
-                        <h3 class="font-display font-bold text-xl text-white mt-4">SC / ST / OBC State & Central Aid</h3>
-                        <p class="text-sm text-slate-300 mt-2.5 leading-relaxed">
-                            Dedicated facilitation desk for Madhya Pradesh Post-Matric Scholarships, Medhavi Vidyarthi Yojana, and National Scholarship Portal schemes.
-                        </p>
-                    </div>
-                    <button onclick="openApplyModal()" class="mt-6 text-sm font-bold text-white hover:text-saffron-400 inline-flex items-center gap-2 cursor-pointer">
-                        <span>Request Counseling</span> <i class="fa-solid fa-arrow-right text-xs"></i>
-                    </button>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- =====================================================================
-         10. COMPREHENSIVE FOOTER
-    ====================================================================== -->
-    <footer class="bg-royal-950 text-slate-300 pt-16 pb-10 border-t border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-                
-                <!-- Brand & Address -->
-                <div class="lg:col-span-5 space-y-4">
-                    <div class="flex items-center gap-3">
-                        <img src="assets/cdgi-logo.png" alt="Chameli Devi Group of Institutions logo" class="w-12 h-12 rounded-xl object-contain bg-white/5">
-                        <div>
-                            <span class="font-display font-extrabold text-lg text-white block leading-tight">Chameli Devi Group of Institutions</span>
-                            <span class="text-[11px] font-semibold uppercase tracking-widest text-saffron-400">Indore, Madhya Pradesh • NAAC A+</span>
-                        </div>
-                    </div>
-                    <p class="text-sm text-slate-400 leading-relaxed">
-                        A premier multidisciplinary educational group approved by AICTE, PCI & BCI and affiliated to RGPV Bhopal & DAVV Indore.
-                    </p>
-                    <div class="space-y-1.5 text-sm text-slate-300">
-                        <p><i class="fa-solid fa-location-dot text-saffron-400 w-5"></i> Gram Umrikheda, Near Toll Booth, Khandwa Road, Indore, M.P. 452020</p>
-                        <p><i class="fa-solid fa-phone text-cyan-400 w-5"></i> +91 88783 39258 (T&P Cell)</p>
-                        <p><i class="fa-solid fa-envelope text-saffron-400 w-5"></i> info@cdgi.edu.in • head.placement@cdgi.edu.in</p>
-                    </div>
-                </div>
-
-                <!-- Constituent Institutes -->
-                <div class="lg:col-span-3 space-y-3">
-                    <h4 class="font-display font-bold text-white text-xs uppercase tracking-wider">Constituent Institutes</h4>
-                    <ul class="space-y-2 text-sm text-slate-400">
-                        <li><a href="#institutes" class="hover:text-saffron-400 transition-colors">CDGI (Engineering & Tech)</a></li>
-                        <li><a href="#institutes" class="hover:text-saffron-400 transition-colors">CDIP (Institute of Pharmacy)</a></li>
-                        <li><a href="#institutes" class="hover:text-saffron-400 transition-colors">CDIPS (Professional Studies)</a></li>
-                        <li><a href="#institutes" class="hover:text-saffron-400 transition-colors">CDIL (Institute of Law)</a></li>
-                    </ul>
-                </div>
-
-                <!-- Admissions & Newsletter -->
-                <div class="lg:col-span-4 space-y-4">
-                    <h4 class="font-display font-bold text-white text-xs uppercase tracking-wider">Admissions & Prospectus</h4>
-                    <p class="text-sm text-slate-400">
-                        Enter your email to receive the official CDGI Indore Digital Brochure & Fee Structure.
-                    </p>
-                    <form id="brochure-form" class="flex flex-col sm:flex-row gap-2">
-                        <input 
-                            type="email" 
-                            required 
-                            placeholder="student@email.com" 
-                            class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-saffron-400"
-                        >
-                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-saffron-400 hover:bg-saffron-300 text-royal-950 font-display font-bold text-sm transition-colors whitespace-nowrap cursor-pointer">
-                            Get Brochure
-                        </button>
-                    </form>
-                </div>
-
-            </div>
-
-            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-                <p>&copy; 2026 Chameli Devi Group of Institutions (CDGI), Indore. All rights reserved.</p>
-                <p>NAAC 'A+' Accredited • AICTE | PCI | BCI | RGPV | DAVV</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- =====================================================================
-         MODALS & NON-BLOCKING TOAST NOTIFICATIONS
-    ====================================================================== -->
-
-    <!-- 1. ADMISSION INQUIRY / APPLY NOW MODAL -->
-    <div id="apply-modal" class="modal-backdrop fixed inset-0 z-50 bg-royal-950/85 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="modal-box bg-royal-900 border border-white/15 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative text-white max-h-[92vh] overflow-y-auto">
-            <button onclick="closeModal('apply-modal')" aria-label="Close Modal" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center transition-colors cursor-pointer">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <span class="px-3 py-1 rounded-full bg-saffron-400/20 text-saffron-400 text-xs font-bold uppercase">CDGI Indore Admissions</span>
-            <h3 class="font-display font-extrabold text-2xl text-white mt-2">Apply / Request Counseling</h3>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1 mb-5">
-                Submit your details to connect with our Indore Admissions Cell for merit scholarships, JEE/CMAT/CLAT counseling, and campus visits.
-            </p>
-
-            <form id="apply-form" class="space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1">Full Name *</label>
-                        <input type="text" required placeholder="e.g., Rohan Verma" class="w-full px-4 py-2.5 rounded-xl bg-royal-950 border border-white/15 text-sm text-white focus:outline-none focus:border-saffron-400">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1">Mobile Number *</label>
-                        <input type="tel" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-2.5 rounded-xl bg-royal-950 border border-white/15 text-sm text-white focus:outline-none focus:border-saffron-400">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Email Address *</label>
-                    <input type="email" required placeholder="student@example.com" class="w-full px-4 py-2.5 rounded-xl bg-royal-950 border border-white/15 text-sm text-white focus:outline-none focus:border-saffron-400">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Preferred Program / Institute *</label>
-                    <select id="apply-course-select" class="w-full px-4 py-2.5 rounded-xl bg-royal-950 border border-white/15 text-sm text-white focus:outline-none focus:border-saffron-400">
-                        <option>B.Tech — Computer Science & Engineering (CDGI)</option>
-                        <option>B.Tech — AI & Data Science / AI & ML (CDGI)</option>
-                        <option>B.Tech — IT / ECE / Mechanical / Civil (CDGI)</option>
-                        <option>M.Tech (CSE / Data Science) / MCA (CDGI)</option>
-                        <option>B.Pharma / D.Pharma / M.Pharma (CDIP)</option>
-                        <option>BBA / BCA / B.Com (CDIPS)</option>
-                        <option>MBA — Full-Time / Marketing / Finance (CDIPS)</option>
-                        <option>BA LL.B / BBA LL.B / LL.B Hons / LL.M (CDIL)</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">City / District</label>
-                    <input type="text" placeholder="e.g., Indore, Dewas, Ujjain, Bhopal" class="w-full px-4 py-2.5 rounded-xl bg-royal-950 border border-white/15 text-sm text-white focus:outline-none focus:border-saffron-400">
-                </div>
-
-                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-saffron-400 to-saffron-500 hover:from-saffron-300 hover:to-saffron-400 text-royal-950 font-display font-bold text-sm shadow-lg shadow-saffron-500/25 cursor-pointer mt-2">
-                    Submit Admission Inquiry <i class="fa-solid fa-paper-plane ml-1.5"></i>
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- 2. COURSE SYLLABUS & ELIGIBILITY MODAL -->
-    <div id="course-modal" class="modal-backdrop fixed inset-0 z-50 bg-royal-950/85 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="modal-box bg-royal-900 border border-white/15 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative text-white max-h-[90vh] overflow-y-auto">
-            <button onclick="closeModal('course-modal')" aria-label="Close Modal" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center transition-colors cursor-pointer">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div id="course-modal-content">
-                <!-- Injected dynamically via JS -->
-            </div>
-        </div>
-    </div>
-
-    <!-- 3. INTERACTIVE CAMPUS TOUR MODAL -->
-    <div id="tour-modal" class="modal-backdrop fixed inset-0 z-50 bg-royal-950/90 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="modal-box bg-royal-900 border border-white/15 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl relative text-white">
-            <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
-                    <h3 class="font-display font-bold text-base sm:text-lg">CDGI Indore Campus Highlights</h3>
-                </div>
-                <button onclick="closeModal('tour-modal')" aria-label="Close Tour" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <div class="relative h-72 sm:h-96 overflow-hidden">
-                <img 
-                    id="tour-img"
-                    src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=80" 
-                    onerror="this.src='https://placehold.co/1000x600/0F1D3A/FBBF24?text=CDGI+Central+Library'"
-                    alt="CDGI Campus Landmark" 
-                    class="w-full h-full object-cover transition-all duration-500"
-                >
-                <div class="absolute inset-0 bg-gradient-to-t from-royal-950 via-royal-950/35 to-transparent"></div>
-                <div class="absolute bottom-5 left-6 right-6">
-                    <span id="tour-tag" class="px-3 py-1 rounded-full bg-saffron-400 text-royal-950 text-xs font-extrabold uppercase">1 / 4 • Knowledge Hub</span>
-                    <h4 id="tour-heading" class="font-display font-bold text-2xl mt-2">Central Digital Library (29,526+ Volumes)</h4>
-                    <p id="tour-text" class="text-xs sm:text-sm text-slate-200 mt-1">Equipped with 5,768+ titles, national/international e-journals, and 24/7 campus-wide Wi-Fi access.</p>
-                </div>
-            </div>
-
-            <div class="p-4 sm:p-5 bg-royal-950 flex flex-wrap items-center justify-between gap-3">
-                <div class="flex flex-wrap gap-2">
-                    <button onclick="setTourSlide(0)" class="tour-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-saffron-400 text-royal-950 cursor-pointer">1. Central Library</button>
-                    <button onclick="setTourSlide(1)" class="tour-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 cursor-pointer">2. Labs & Moot Court</button>
-                    <button onclick="setTourSlide(2)" class="tour-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 cursor-pointer">3. Pool, Gym & Sports</button>
-                    <button onclick="setTourSlide(3)" class="tour-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 cursor-pointer">4. Hostels & Bus Fleet</button>
-                </div>
-                <button onclick="closeModal('tour-modal'); openApplyModal();" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-royal-950 font-bold text-xs cursor-pointer">
-                    Schedule Campus Visit <i class="fa-solid fa-arrow-right ml-1"></i>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Custom Toast Notification -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-royal-900 text-white border border-saffron-400/50 shadow-2xl rounded-2xl px-5 py-4 flex items-center gap-3.5 max-w-sm">
-            <div class="w-9 h-9 rounded-xl bg-cyan-400/20 text-cyan-400 flex items-center justify-center flex-shrink-0">
-                <i class="fa-solid fa-circle-check"></i>
-            </div>
-            <p id="toast-msg" class="text-sm font-medium leading-snug"></p>
-        </div>
-    </div>
-
-    <!-- =====================================================================
-         JAVASCRIPT: PARTICLE CONSTELLATION, 3D TILT SPOTLIGHT, COURSES & MODALS
-    ====================================================================== -->
-    <script>
-        // ---------------------------------------------------------------------
-        // 1. REAL CDGI INDORE COURSE CATALOG DATA
-        // ---------------------------------------------------------------------
-        const cdgiCourses = [
-            {
-                id: 1,
-                stream: 'engineering',
-                institute: 'CDGI • School of Engineering',
-                badgeColor: 'bg-saffron-400/15 text-saffron-400',
-                title: 'B.Tech in Computer Science & Engineering (CSE)',
-                duration: '4 Years • Full-Time • RGPV Affiliated',
-                eligibility: '10+2 with Physics, Chemistry & Mathematics (PCM) + JEE Main / MP DTE Counseling',
-                description: 'Core computer science curriculum integrated with Zensar ESD training, Microsoft Student Community workshops, Cloud Computing, and full-stack software engineering.',
-                highlights: ['AICTE Approved & NAAC A+ Accredited', 'Zensar ESD & Microsoft Azure Certification Tracks', 'Top recruiters: Infosys, TCS, Wipro, Cognizant, Capgemini']
-            },
-            {
-                id: 2,
-                stream: 'engineering',
-                institute: 'CDGI • School of Engineering',
-                badgeColor: 'bg-saffron-400/15 text-saffron-400',
-                title: 'B.Tech in AI & Data Science / AI & Machine Learning',
-                duration: '4 Years • Full-Time • RGPV Affiliated',
-                eligibility: '10+2 (PCM) + JEE Main / MP DTE Counseling',
-                description: 'Specialized undergraduate degrees focusing on Deep Learning, Neural Networks, Big Data Analytics, Natural Language Processing, and Computer Vision.',
-                highlights: ['Dedicated AI & Data Analytics Computing Labs', 'Real-world capstone projects & hackathons', '10,000+ hours of T&P technical aptitude readiness']
-            },
-            {
-                id: 3,
-                stream: 'engineering',
-                institute: 'CDGI • School of Engineering',
-                badgeColor: 'bg-saffron-400/15 text-saffron-400',
-                title: 'B.Tech in IT, ECE, Mechanical & Civil Engineering',
-                duration: '4 Years • Full-Time • RGPV Affiliated',
-                eligibility: '10+2 (PCM) + JEE Main / Lateral Entry Diploma',
-                description: 'Comprehensive core engineering branches featuring VLSI & Embedded labs, CAD/CAM robotics workshops, structural testing labs, and core placements with L&T and Capgemini.',
-                highlights: ['Advanced Heavy Machinery & Electronics Labs', 'Industrial visits across Pithampur & Indore hubs', 'Strong core engineering & IT placement support']
-            },
-            {
-                id: 4,
-                stream: 'engineering',
-                institute: 'CDGI • Postgraduate Computing',
-                badgeColor: 'bg-saffron-400/15 text-saffron-400',
-                title: 'M.Tech (CSE & Data Science) & MCA',
-                duration: '2 Years • Postgraduate • RGPV Affiliated',
-                eligibility: 'B.E./B.Tech (for M.Tech) or BCA/B.Sc IT/Math (for MCA)',
-                description: 'Advanced postgraduate programs designed for research excellence, enterprise software architecture, and rapid career placement in global IT firms.',
-                highlights: ['Research publications & thesis mentorship', 'Direct participation in 230+ annual campus drives', 'Merit & GATE scholarship assistance']
-            },
-            {
-                id: 5,
-                stream: 'pharmacy',
-                institute: 'CDIP • Institute of Pharmacy',
-                badgeColor: 'bg-cyan-400/15 text-cyan-300',
-                title: 'B.Pharma & D.Pharma (Pharmacy Council Approved)',
-                duration: '4 Years (B.Pharma) • 2 Years (D.Pharma)',
-                eligibility: '10+2 with Physics, Chemistry & Biology/Mathematics (PCB/PCM)',
-                description: 'Approved by PCI New Delhi and affiliated to RGPV Bhopal, preparing pharmaceutical scientists, clinical pharmacists, and quality assurance specialists.',
-                highlights: ['Modern Pharmaceutics, Pharmacology & Chemistry Labs', 'Medicinal Herbal Garden & Drug Testing Instrumentation', 'Industrial training in Indore & Pithampur pharma clusters']
-            },
-            {
-                id: 6,
-                stream: 'pharmacy',
-                institute: 'CDIP • Institute of Pharmacy',
-                badgeColor: 'bg-cyan-400/15 text-cyan-300',
-                title: 'M.Pharma in Pharmaceutics',
-                duration: '2 Years • Postgraduate • PCI & RGPV',
-                eligibility: 'B.Pharma degree with valid GPAT / Qualifying Score',
-                description: 'Postgraduate specialization in novel drug delivery systems, formulation development, biopharmaceutics, and regulatory affairs.',
-                highlights: ['Dedicated postgraduate formulation research lab', 'Guidance for GPAT & doctoral research pathways', 'Collaborations with leading pharmaceutical R&D labs']
-            },
-            {
-                id: 7,
-                stream: 'management',
-                institute: 'CDIPS • Professional Studies',
-                badgeColor: 'bg-saffron-400/15 text-saffron-400',
-                title: 'MBA (Full-Time, Marketing & Financial Administration)',
-                duration: '2 Years • AICTE & DAVV Indore',
-                eligibility: 'Graduation in any discipline + CMAT / MP DTE Counseling',
-                description: 'Affiliated with DAVV Indore, developing strategic managers and startup founders with specializations in Marketing, Finance, HR, and Business Analytics.',
-                highlights: ['20–25% Entrepreneurship & Incubation mentoring', 'Case-study pedagogy, corporate conclaves & live internships', 'Strong placement record across BFSI, Consulting & FMCG']
-            },
-            {
-                id: 8,
-                stream: 'management',
-                institute: 'CDIPS • Professional Studies',
-                badgeColor: 'bg-saffron-400/15 text-saffron-400',
-                title: 'BBA (General & Foreign Trade), BCA & B.Com',
-                duration: '3 Years • Undergraduate • DAVV Indore',
-                eligibility: '10+2 in any stream from a recognized board',
-                description: 'Career-oriented undergraduate degrees in Business Administration, Foreign Trade, Computer Applications, and Commerce affiliated to DAVV Indore.',
-                highlights: ['Specialized BBA Foreign Trade export-import modules', 'BCA hands-on coding & database labs', 'Merit scholarships up to 50% tuition waiver']
-            },
-            {
-                id: 9,
-                stream: 'law',
-                institute: 'CDIL • Institute of Law',
-                badgeColor: 'bg-cyan-400/15 text-cyan-300',
-                title: 'BA LL.B. Hons & BBA LL.B. Hons (5-Year Integrated)',
-                duration: '5 Years • BCI Approved & DAVV Indore',
-                eligibility: '10+2 in any stream (Min. 45% General / 40% SC-ST) • CLAT / Merit',
-                description: 'Five-year integrated honors law programs blending humanities or corporate management with constitutional, criminal, and corporate jurisprudence.',
-                highlights: ['Bar Council of India (BCI) Approved', 'State-of-the-art Moot Court Hall & Legal Aid Clinic', 'Internships at MP High Court Indore Bench & corporate law firms']
-            },
-            {
-                id: 10,
-                stream: 'law',
-                institute: 'CDIL • Institute of Law',
-                badgeColor: 'bg-cyan-400/15 text-cyan-300',
-                title: 'LL.B. Hons (3 Years) & LL.M. Postgraduate',
-                duration: '3 Years (LL.B.) • 1/2 Years (LL.M.)',
-                eligibility: 'Graduation (for LL.B. Hons) • LL.B. Degree (for LL.M.)',
-                description: 'Rigorous professional legal training and postgraduate legal research under experienced jurists and practicing advocates.',
-                highlights: ['Rich Law Library with SCC Online & AIR journals', 'National Moot Court & Parliamentary Debate competitions', 'Dedicated judicial services & corporate legal career cell']
-            }
-        ];
-
-        const tourData = [
-            {
-                tag: '1 / 4 • Knowledge Hub',
-                heading: 'Central Digital Library (29,526+ Volumes)',
-                text: 'Equipped with 5,768+ titles, national/international e-journals, and 24/7 campus-wide Wi-Fi access.',
-                img: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=80'
-            },
-            {
-                tag: '2 / 4 • Academic & Research',
-                heading: 'Advanced Engineering, Pharmacy Labs & Moot Court',
-                text: 'Specialized AI computing clusters, PCI-approved pharmaceutics labs, and BCI-standard Moot Court halls.',
-                img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80'
-            },
-            {
-                tag: '3 / 4 • Recreation & Athletics',
-                heading: 'Swimming Pool with Jacuzzi, Gym & Sports Grounds',
-                text: 'Olympic-grade swimming pool with Jacuzzi, modern gymnasium, Cricket & Football grounds, plus Badminton, Snooker & Table Tennis.',
-                img: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80'
-            },
-            {
-                tag: '4 / 4 • Residential & Transit',
-                heading: 'In-Campus Hostels & Multi-Route Indore Bus Fleet',
-                text: 'Separate Boys & Girls hostels, UCO Bank ATM, Health Center, Auditorium, and safe buses across Indore.',
-                img: 'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=1200&q=80'
-            }
-        ];
-
-        // ---------------------------------------------------------------------
-        // 2. HTML5 CANVAS INTERACTIVE PARTICLE CONSTELLATION NETWORK
-        // ---------------------------------------------------------------------
-        const canvas = document.getElementById('hero-canvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-        let mouse = { x: null, y: null, radius: 140 };
-
-        function resizeCanvas() {
-            canvas.width = canvas.offsetWidth;
-            canvas.height = canvas.offsetHeight;
-            initParticles();
-        }
-
-        window.addEventListener('resize', resizeCanvas);
-
-        window.addEventListener('mousemove', (e) => {
-            const rect = canvas.getBoundingClientRect();
-            mouse.x = e.clientX - rect.left;
-            mouse.y = e.clientY - rect.top;
-
-            // Subtle parallax movement on hero ambient blobs
-            const blob1 = document.getElementById('blob-1');
-            const blob2 = document.getElementById('blob-2');
-            if (blob1 && blob2) {
-                const moveX = (e.clientX / window.innerWidth - 0.5) * 35;
-                const moveY = (e.clientY / window.innerHeight - 0.5) * 35;
-                blob1.style.transform = `translate(${moveX}px, ${moveY}px)`;
-                blob2.style.transform = `translate(${-moveX}px, ${-moveY}px)`;
-            }
-        });
-
-        window.addEventListener('mouseleave', () => {
-            mouse.x = null;
-            mouse.y = null;
-        });
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 2 + 1;
-                this.vx = (Math.random() - 0.5) * 0.65;
-                this.vy = (Math.random() - 0.5) * 0.65;
-                this.color = Math.random() > 0.45 ? 'rgba(251, 191, 36, 0.65)' : 'rgba(34, 211, 238, 0.65)';
-            }
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-
-                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-
-                // Gentle repulsion from cursor
-                if (mouse.x !== null && mouse.y !== null) {
-                    const dx = this.x - mouse.x;
-                    const dy = this.y - mouse.y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < mouse.radius && dist > 0) {
-                        const force = (mouse.radius - dist) / mouse.radius;
-                        this.x += (dx / dist) * force * 1.8;
-                        this.y += (dy / dist) * force * 1.8;
-                    }
-                }
-            }
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fillStyle = this.color;
-                ctx.fill();
-            }
-        }
-
-        function initParticles() {
-            particles = [];
-            const count = Math.min(Math.floor((canvas.width * canvas.height) / 14000), 85);
-            for (let i = 0; i < count; i++) {
-                particles.push(new Particle());
-            }
-        }
-
-        function animateCanvas() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            for (let i = 0; i < particles.length; i++) {
-                particles[i].update();
-                particles[i].draw();
-
-                // Connect nearby nodes
-                for (let j = i + 1; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < 125) {
-                        ctx.beginPath();
-                        ctx.strokeStyle = `rgba(148, 163, 184, ${0.18 * (1 - dist / 125)})`;
-                        ctx.lineWidth = 0.8;
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.stroke();
-                    }
-                }
-
-                // Connect nodes to mouse cursor
-                if (mouse.x !== null && mouse.y !== null) {
-                    const dx = particles[i].x - mouse.x;
-                    const dy = particles[i].y - mouse.y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < 150) {
-                        ctx.beginPath();
-                        ctx.strokeStyle = `rgba(251, 191, 36, ${0.32 * (1 - dist / 150)})`;
-                        ctx.lineWidth = 1;
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(mouse.x, mouse.y);
-                        ctx.stroke();
-                    }
-                }
-            }
-            requestAnimationFrame(animateCanvas);
-        }
-
-        window.addEventListener('load', () => {
-            resizeCanvas();
-            animateCanvas();
-        });
-
-        // ---------------------------------------------------------------------
-        // 3. 3D TILT & RADIAL CURSOR SPOTLIGHT EFFECT ON CARDS
-        // ---------------------------------------------------------------------
-        function attachTiltEffects() {
-            document.querySelectorAll('.tilt-card').forEach(card => {
-                card.addEventListener('mousemove', (e) => {
-                    const rect = card.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
-
-                    // Update radial spotlight coordinates
-                    card.style.setProperty('--mouse-x', `${x}px`);
-                    card.style.setProperty('--mouse-y', `${y}px`);
-
-                    // Subtle 3D tilt angle
-                    const rotateX = ((y / rect.height) - 0.5) * -6;
-                    const rotateY = ((x / rect.width) - 0.5) * 6;
-                    card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-                });
-
-                card.addEventListener('mouseleave', () => {
-                    card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-                });
-            });
-        }
-        attachTiltEffects();
-
-        // ---------------------------------------------------------------------
-        // 4. MOBILE MENU & INTERSECTION OBSERVER SCROLL REVEALS + COUNTERS
-        // ---------------------------------------------------------------------
-        const mobileBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileIcon = document.getElementById('mobile-menu-icon');
-
-        mobileBtn.addEventListener('click', () => {
-            const hidden = mobileMenu.classList.toggle('hidden');
-            mobileIcon.className = hidden ? 'fa-solid fa-bars text-xl' : 'fa-solid fa-xmark text-xl';
-        });
-
-        document.querySelectorAll('.mobile-link').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                mobileIcon.className = 'fa-solid fa-bars text-xl';
-            });
-        });
-
-        const revealObserver = new IntersectionObserver((entries, obs) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    obs.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.12 });
-
-        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-        // Animated Counters
-        let countersTriggered = false;
-        const milestonesEl = document.getElementById('milestones');
-        const counterObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting && !countersTriggered) {
-                    countersTriggered = true;
-                    document.querySelectorAll('.counter').forEach(counter => {
-                        const target = +counter.getAttribute('data-target');
-                        const duration = 1800;
-                        const start = performance.now();
-
-                        function step(now) {
-                            const progress = Math.min((now - start) / duration, 1);
-                            const eased = 1 - Math.pow(1 - progress, 3);
-                            counter.textContent = Math.floor(eased * target).toLocaleString();
-                            if (progress < 1) requestAnimationFrame(step);
-                            else counter.textContent = target.toLocaleString();
-                        }
-                        requestAnimationFrame(step);
-                    });
-                }
-            });
-        }, { threshold: 0.25 });
-
-        if (milestonesEl) counterObserver.observe(milestonesEl);
-
-        // ---------------------------------------------------------------------
-        // 5. INTERACTIVE COURSE EXPLORER (FILTER + SEARCH + DETAIL MODAL)
-        // ---------------------------------------------------------------------
-        let activeStream = 'all';
-        let searchQuery = '';
-
-        const coursesGrid = document.getElementById('courses-grid');
-        const noCoursesMsg = document.getElementById('no-courses-msg');
-        const streamBtns = document.querySelectorAll('.stream-btn');
-        const searchInput = document.getElementById('course-search');
-
-        function renderCourses() {
-            const filtered = cdgiCourses.filter(c => {
-                const matchesStream = activeStream === 'all' || c.stream === activeStream;
-                const q = searchQuery.toLowerCase();
-                const matchesSearch = !q || 
-                    c.title.toLowerCase().includes(q) || 
-                    c.institute.toLowerCase().includes(q) || 
-                    c.description.toLowerCase().includes(q);
-                return matchesStream && matchesSearch;
-            });
-
-            if (filtered.length === 0) {
-                coursesGrid.innerHTML = '';
-                noCoursesMsg.classList.remove('hidden');
-                return;
-            }
-
-            noCoursesMsg.classList.add('hidden');
-            coursesGrid.innerHTML = filtered.map(course => `
-                <article class="tilt-card glass-panel rounded-3xl p-6 sm:p-7 border border-white/10 hover:border-saffron-400/50 flex flex-col justify-between">
-                    <div class="relative z-10">
-                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold ${course.badgeColor}">
-                            ${course.institute}
-                        </span>
-                        <h3 class="font-display font-bold text-lg sm:text-xl text-white mt-3.5 leading-snug">
-                            ${course.title}
-                        </h3>
-                        <p class="text-xs font-semibold text-slate-400 mt-1.5">
-                            <i class="fa-regular fa-clock text-saffron-400 mr-1"></i> ${course.duration}
-                        </p>
-                        <p class="text-xs sm:text-sm text-slate-300 mt-3.5 leading-relaxed">
-                            ${course.description}
-                        </p>
-                    </div>
-                    <div class="relative z-10 mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
-                        <button onclick="openCourseModal(${course.id})" class="text-xs sm:text-sm font-display font-bold text-saffron-400 hover:text-saffron-300 inline-flex items-center gap-1.5 cursor-pointer">
-                            <span>Syllabus & Eligibility</span> <i class="fa-solid fa-arrow-right text-xs"></i>
-                        </button>
-                        <button onclick="openApplyModal('${course.title}')" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 underline cursor-pointer">
-                            Apply Now
-                        </button>
-                    </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <article class="reveal glass-panel rounded-2xl p-6 border border-white/10 hover:border-saffron-400/40 transition-colors">
+                    <div class="w-11 h-11 rounded-xl bg-saffron-400/15 text-saffron-400 flex items-center justify-center text-lg"><i class="fa-solid fa-microchip"></i></div>
+                    <h3 class="font-display font-bold text-lg text-white mt-4">Engineering &amp; Technology</h3>
+                    <p class="text-sm text-slate-300 mt-2">Build in-demand skills across computing, AI, and core engineering.</p>
                 </article>
-            `).join('');
+                <article class="reveal glass-panel rounded-2xl p-6 border border-white/10 hover:border-cyan-400/40 transition-colors" style="transition-delay: 80ms;">
+                    <div class="w-11 h-11 rounded-xl bg-cyan-400/15 text-cyan-300 flex items-center justify-center text-lg"><i class="fa-solid fa-flask-vial"></i></div>
+                    <h3 class="font-display font-bold text-lg text-white mt-4">Pharmacy</h3>
+                    <p class="text-sm text-slate-300 mt-2">Learn through pharmaceutical sciences, research, and modern labs.</p>
+                </article>
+                <article class="reveal glass-panel rounded-2xl p-6 border border-white/10 hover:border-saffron-400/40 transition-colors" style="transition-delay: 160ms;">
+                    <div class="w-11 h-11 rounded-xl bg-saffron-400/15 text-saffron-400 flex items-center justify-center text-lg"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3 class="font-display font-bold text-lg text-white mt-4">Management &amp; Commerce</h3>
+                    <p class="text-sm text-slate-300 mt-2">Prepare for business leadership, entrepreneurship, and technology careers.</p>
+                </article>
+                <article class="reveal glass-panel rounded-2xl p-6 border border-white/10 hover:border-cyan-400/40 transition-colors" style="transition-delay: 240ms;">
+                    <div class="w-11 h-11 rounded-xl bg-cyan-400/15 text-cyan-300 flex items-center justify-center text-lg"><i class="fa-solid fa-scale-balanced"></i></div>
+                    <h3 class="font-display font-bold text-lg text-white mt-4">Law</h3>
+                    <p class="text-sm text-slate-300 mt-2">Develop practical legal skills through moot courts and legal aid.</p>
+                </article>
+            </div>
+        </div>
+    </section>
 
-            attachTiltEffects();
-        }
-
-        streamBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                activeStream = btn.getAttribute('data-stream');
-                streamBtns.forEach(b => {
-                    b.className = 'stream-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-slate-200 hover:text-white cursor-pointer transition-all';
-                });
-                btn.className = 'stream-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-saffron-400 text-royal-950 shadow-lg shadow-saffron-500/20 cursor-pointer transition-all';
-                renderCourses();
-            });
-        });
-
-        searchInput.addEventListener('input', (e) => {
-            searchQuery = e.target.value.trim();
-            renderCourses();
-        });
-
-        function filterAndScroll(stream) {
-            activeStream = stream;
-            streamBtns.forEach(b => {
-                if (b.getAttribute('data-stream') === stream) {
-                    b.className = 'stream-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-saffron-400 text-royal-950 shadow-lg shadow-saffron-500/20 cursor-pointer transition-all';
-                } else {
-                    b.className = 'stream-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-slate-200 hover:text-white cursor-pointer transition-all';
-                }
-            });
-            renderCourses();
-            document.getElementById('programs').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        renderCourses();
-
-        // ---------------------------------------------------------------------
-        // 6. MODALS, CAMPUS TOUR & TOAST NOTIFICATIONS
-        // ---------------------------------------------------------------------
-        function openCourseModal(id) {
-            const c = cdgiCourses.find(item => item.id === id);
-            if (!c) return;
-
-            document.getElementById('course-modal-content').innerHTML = `
-                <span class="px-3 py-1 rounded-full text-xs font-bold ${c.badgeColor}">${c.institute}</span>
-                <h3 class="font-display font-extrabold text-2xl text-white mt-3">${c.title}</h3>
-                <p class="text-xs text-slate-400 mt-1"><i class="fa-regular fa-clock text-saffron-400 mr-1"></i> ${c.duration}</p>
-                <p class="text-sm text-slate-300 mt-4 leading-relaxed">${c.description}</p>
-
-                <div class="mt-5 p-4 rounded-2xl bg-royal-950 border border-white/10">
-                    <p class="text-xs font-bold uppercase tracking-wider text-saffron-400">Eligibility & Admission Pathway</p>
-                    <p class="text-sm text-slate-200 mt-1">${c.eligibility}</p>
+    <section class="py-20 sm:py-24 bg-royal-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10 reveal">
+                <div class="max-w-2xl">
+                    <span class="inline-block px-3.5 py-1.5 rounded-full bg-cyan-400/15 text-cyan-300 font-semibold text-xs uppercase tracking-wider mb-3">Find Your Course</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">Programs built around your ambition</h2>
+                    <p class="mt-3 text-sm sm:text-base text-slate-300">Explore career-focused degrees across our four academic streams.</p>
                 </div>
+                <a href="programs.html" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-cyan-400/40 text-cyan-300 hover:bg-cyan-400/10 font-bold text-sm transition-colors whitespace-nowrap">View All Programs <i class="fa-solid fa-arrow-right text-xs"></i></a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <article class="reveal glass-panel rounded-2xl p-6 border border-white/10 hover:border-saffron-400/40 transition-colors">
+                    <span class="text-xs font-bold uppercase tracking-wider text-saffron-400">Engineering</span>
+                    <h3 class="font-display font-bold text-lg text-white mt-3">B.Tech in Computer Science &amp; Engineering</h3>
+                    <p class="text-sm text-slate-400 mt-2">4 years · RGPV affiliated</p>
+                    <a href="programs.html?stream=engineering" class="inline-flex items-center gap-2 text-sm font-bold text-saffron-400 mt-5 hover:text-saffron-300">Explore program <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                </article>
+                <article class="reveal glass-panel rounded-2xl p-6 border border-white/10 hover:border-cyan-400/40 transition-colors" style="transition-delay: 80ms;">
+                    <span class="text-xs font-bold uppercase tracking-wider text-cyan-300">Pharmacy</span>
+                    <h3 class="font-display font-bold text-lg text-white mt-3">B.Pharma &amp; D.Pharma</h3>
+                    <p class="text-sm text-slate-400 mt-2">PCI approved · RGPV affiliated</p>
+                    <a href="programs.html?stream=pharmacy" class="inline-flex items-center gap-2 text-sm font-bold text-cyan-300 mt-5 hover:text-cyan-200">Explore program <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                </article>
+                <article class="reveal glass-panel rounded-2xl p-6 border border-white/10 hover:border-saffron-400/40 transition-colors" style="transition-delay: 160ms;">
+                    <span class="text-xs font-bold uppercase tracking-wider text-saffron-400">Management</span>
+                    <h3 class="font-display font-bold text-lg text-white mt-3">MBA in Marketing &amp; Finance</h3>
+                    <p class="text-sm text-slate-400 mt-2">2 years · AICTE &amp; DAVV</p>
+                    <a href="programs.html?stream=management" class="inline-flex items-center gap-2 text-sm font-bold text-saffron-400 mt-5 hover:text-saffron-300">Explore program <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                </article>
+                <article class="reveal glass-panel rounded-2xl p-6 border border-white/10 hover:border-cyan-400/40 transition-colors" style="transition-delay: 240ms;">
+                    <span class="text-xs font-bold uppercase tracking-wider text-cyan-300">Law</span>
+                    <h3 class="font-display font-bold text-lg text-white mt-3">BA LL.B. &amp; BBA LL.B.</h3>
+                    <p class="text-sm text-slate-400 mt-2">5-year integrated honors programs</p>
+                    <a href="programs.html?stream=law" class="inline-flex items-center gap-2 text-sm font-bold text-cyan-300 mt-5 hover:text-cyan-200">Explore program <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                </article>
+            </div>
+        </div>
+    </section>
 
-                <div class="mt-4 p-4 rounded-2xl bg-royal-950 border border-white/10">
-                    <p class="text-xs font-bold uppercase tracking-wider text-cyan-400 mb-2">Program Highlights</p>
-                    <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
-                        ${c.highlights.map(h => `<li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-saffron-400 mt-1"></i><span>${h}</span></li>`).join('')}
-                    </ul>
+    <section class="py-20 sm:py-24 bg-royal-900 border-y border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 reveal">
+                    <span class="inline-block px-3.5 py-1.5 rounded-full bg-saffron-400/15 text-saffron-400 font-semibold text-xs uppercase tracking-wider mb-3">Career Outcomes</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">Your next opportunity starts here.</h2>
+                    <p class="mt-4 text-slate-300 leading-relaxed">Our Training &amp; Placement Cell connects students with industry through career-readiness programs, internships, and campus recruitment.</p>
+                    <a href="placements.html" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-saffron-400 hover:bg-saffron-300 text-royal-950 font-bold text-sm mt-6 transition-colors">View All Placement Highlights <i class="fa-solid fa-arrow-right text-xs"></i></a>
                 </div>
-
-                <div class="mt-6 flex flex-col sm:flex-row gap-3">
-                    <button onclick="closeModal('course-modal'); openApplyModal('${c.title}');" class="w-full py-3 rounded-xl bg-saffron-400 hover:bg-saffron-300 text-royal-950 font-display font-bold text-sm cursor-pointer">
-                        Apply for This Program <i class="fa-solid fa-arrow-right ml-1"></i>
-                    </button>
-                    <button onclick="closeModal('course-modal')" class="w-full sm:w-auto px-6 py-3 rounded-xl border border-white/15 hover:bg-white/10 text-slate-200 font-semibold text-sm cursor-pointer">
-                        Close
-                    </button>
+                <div class="lg:col-span-5 grid grid-cols-2 gap-4 reveal">
+                    <div class="glass-panel rounded-2xl p-5 text-center border border-white/10">
+                        <p class="font-display font-extrabold text-3xl text-saffron-400">7,000+</p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Placements in 5 years</p>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-5 text-center border border-white/10">
+                        <p class="font-display font-extrabold text-3xl text-cyan-300">230+</p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Annual recruiters</p>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-5 text-center border border-white/10">
+                        <p class="font-display font-extrabold text-3xl text-cyan-300">10,000+</p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Training hours</p>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-5 text-center border border-white/10">
+                        <p class="font-display font-extrabold text-3xl text-saffron-400">70–75%</p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Placement rate</p>
+                    </div>
+                    <p class="col-span-2 text-center text-xs text-slate-400">Recruiters include Infosys, TCS, Wipro, Cognizant, Capgemini, and L&amp;T.</p>
                 </div>
-            `;
-            document.getElementById('course-modal').classList.add('open');
-        }
+            </div>
+        </div>
+    </section>
 
-        function openApplyModal(courseTitle = '') {
-            const modal = document.getElementById('apply-modal');
-            if (courseTitle) {
-                const select = document.getElementById('apply-course-select');
-                for (let opt of select.options) {
-                    if (opt.text.toLowerCase().includes(courseTitle.toLowerCase().split(' ')[0])) {
-                        select.value = opt.value;
-                        break;
-                    }
-                }
-            }
-            modal.classList.add('open');
-        }
-
-        function openTourModal() {
-            setTourSlide(0);
-            document.getElementById('tour-modal').classList.add('open');
-        }
-
-        function setTourSlide(idx) {
-            const item = tourData[idx];
-            document.getElementById('tour-img').src = item.img;
-            document.getElementById('tour-tag').textContent = item.tag;
-            document.getElementById('tour-heading').textContent = item.heading;
-            document.getElementById('tour-text').textContent = item.text;
-
-            document.querySelectorAll('.tour-btn').forEach((btn, i) => {
-                btn.className = i === idx
-                    ? 'tour-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-saffron-400 text-royal-950 cursor-pointer'
-                    : 'tour-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 cursor-pointer';
-            });
-        }
-
-        function closeModal(id) {
-            document.getElementById(id).classList.remove('open');
-        }
-
-        document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
-            backdrop.addEventListener('click', (e) => {
-                if (e.target === backdrop) backdrop.classList.remove('open');
-            });
-        });
-
-        document.getElementById('apply-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            closeModal('apply-modal');
-            e.target.reset();
-            showToast('Inquiry submitted! CDGI Indore Admissions Counselor will reach out shortly.');
-        });
-
-        document.getElementById('brochure-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            e.target.reset();
-            showToast('CDGI Indore Digital Prospectus & Fee Structure sent to your email!');
-        });
-
-        let toastTimer;
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-msg').textContent = msg;
-            toast.classList.remove('translate-y-24', 'opacity-0');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.add('translate-y-24', 'opacity-0');
-            }, 4200);
-        }
-    </script>
+    <section class="py-20 sm:py-24 bg-royal-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10 reveal">
+                <div class="max-w-2xl">
+                    <span class="inline-block px-3.5 py-1.5 rounded-full bg-cyan-400/15 text-cyan-300 font-semibold text-xs uppercase tracking-wider mb-3">Life at CDGI</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">A campus made for learning and living.</h2>
+                    <p class="mt-3 text-sm sm:text-base text-slate-300">Find room to study, create, compete, and connect—on one green campus in Indore.</p>
+                </div>
+                <a href="campus.html" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-cyan-400/40 text-cyan-300 hover:bg-cyan-400/10 font-bold text-sm transition-colors whitespace-nowrap">View All Campus Life <i class="fa-solid fa-arrow-right text-xs"></i></a>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <div class="lg:col-span-7 min-h-[280px] sm:min-h-[360px] rounded-3xl overflow-hidden relative reveal">
+                    <img src="assets/cdgi-campus.png" alt="Chameli Devi Group of Institutions campus in Indore" class="absolute inset-0 w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-royal-950 via-royal-950/20 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 right-6">
+                        <p class="text-xs font-bold uppercase tracking-wider text-saffron-400">Khandwa Road, Indore</p>
+                        <h3 class="font-display font-bold text-2xl text-white mt-1">A vibrant, connected campus</h3>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+                    <article class="reveal glass-panel rounded-2xl p-5 border border-white/10">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-xl bg-saffron-400/15 text-saffron-400 flex items-center justify-center"><i class="fa-solid fa-book-open"></i></span>
+                            <div><h3 class="font-display font-bold text-white">Learn &amp; create</h3><p class="text-xs text-slate-400 mt-1">Digital library, labs, and innovation spaces</p></div>
+                        </div>
+                    </article>
+                    <article class="reveal glass-panel rounded-2xl p-5 border border-white/10" style="transition-delay: 80ms;">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-xl bg-cyan-400/15 text-cyan-300 flex items-center justify-center"><i class="fa-solid fa-person-swimming"></i></span>
+                            <div><h3 class="font-display font-bold text-white">Move &amp; recharge</h3><p class="text-xs text-slate-400 mt-1">Sports grounds, pool, and fitness facilities</p></div>
+                        </div>
+                    </article>
+                    <article class="reveal glass-panel rounded-2xl p-5 border border-white/10 sm:col-span-2 lg:col-span-1" style="transition-delay: 160ms;">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-xl bg-saffron-400/15 text-saffron-400 flex items-center justify-center"><i class="fa-solid fa-house"></i></span>
+                            <div><h3 class="font-display font-bold text-white">Live &amp; connect</h3><p class="text-xs text-slate-400 mt-1">Hostels, student communities, and campus events</p></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+    </main>
+    <div data-component="footer"></div>
+    <div data-component="modals"></div>
+    <script src="components.js" defer></script>
 </body>
 </html>

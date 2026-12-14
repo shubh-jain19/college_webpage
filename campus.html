@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chameli Devi Group of Institutions, Indore - explore academics, campus life, placements and admissions.">
+    <title>Campus Life | Chameli Devi Group of Institutions</title>
+    <link rel="icon" type="image/png" href="assets/cdgi-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        royal: { 950: '#071024', 900: '#0B1630', 800: '#0F1D3A', 700: '#182C54' },
+                        saffron: { 400: '#FBBF24', 500: '#F59E0B', 600: '#D97706' },
+                        cyan: { 400: '#22D3EE', 500: '#06B6D4' }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 7s ease-in-out 2.5s infinite',
+                        'shimmer': 'shimmer 6s linear infinite',
+                        'marquee': 'marquee 28s linear infinite',
+                        'spin-slow': 'spin 22s linear infinite'
+                    },
+                    keyframes: {
+                        float: { '0%, 100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-14px)' } },
+                        shimmer: { '0%': { 'background-position': '0% 50%' }, '50%': { 'background-position': '100% 50%' }, '100%': { 'background-position': '0% 50%' } },
+                        marquee: { '0%': { transform: 'translateX(0%)' }, '100%': { transform: 'translateX(-50%)' } }
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-royal-950 text-slate-100 font-sans antialiased overflow-x-hidden selection:bg-saffron-400 selection:text-royal-950">
+    <div data-component="header"></div>
+    <main><section id="campus" class="py-20 sm:py-28 bg-royal-950 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-14 gap-6 reveal">
+                <div class="max-w-2xl">
+                    <span class="inline-block px-3.5 py-1.5 rounded-full bg-cyan-400/15 text-cyan-300 font-semibold text-xs uppercase tracking-wider mb-3">
+                        World-Class Campus Infrastructure
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
+                        Designed for Holistic Learning, Sports & Living
+                    </h2>
+                </div>
+                <button onclick="openTourModal()" class="self-start lg:self-end px-6 py-3 rounded-2xl glass-panel hover:bg-white/10 text-saffron-400 font-display font-bold text-sm border border-saffron-400/30 flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-vr-cardboard"></i> Launch Interactive Campus Tour
+                </button>
+            </div>
+
+            <!-- Infrastructure Bento Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <!-- Card 1: Central Library -->
+                <div class="tilt-card reveal glass-panel rounded-3xl p-6 border border-white/10">
+                    <div class="w-12 h-12 rounded-2xl bg-saffron-400/20 text-saffron-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white">Central Digital Library</h3>
+                    <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                        Over <strong class="text-saffron-400">29,526+ volumes</strong>, 5,768+ titles, and subscriptions to national & international e-journals with quiet digital reading halls.
+                    </p>
+                </div>
+
+                <!-- Card 2: Swimming Pool & Gym -->
+                <div class="tilt-card reveal glass-panel rounded-3xl p-6 border border-white/10" style="transition-delay: 80ms;">
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-400/20 text-cyan-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-person-swimming"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white">Swimming Pool, Jacuzzi & Gym</h3>
+                    <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                        Olympic-standard swimming pool with Jacuzzi facility alongside a modern cardio & strength fitness gymnasium for students.
+                    </p>
+                </div>
+
+                <!-- Card 3: Outdoor & Indoor Sports -->
+                <div class="tilt-card reveal glass-panel rounded-3xl p-6 border border-white/10" style="transition-delay: 160ms;">
+                    <div class="w-12 h-12 rounded-2xl bg-saffron-400/20 text-saffron-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-futbol"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white">Outdoor & Indoor Arenas</h3>
+                    <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                        Full-size Cricket & Football grounds plus indoor courts for Badminton, Table Tennis, Snooker, and Chess tournaments.
+                    </p>
+                </div>
+
+                <!-- Card 4: Hostels & Transport -->
+                <div class="tilt-card reveal glass-panel rounded-3xl p-6 border border-white/10" style="transition-delay: 240ms;">
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-400/20 text-cyan-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-bus"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white">Hostels & Indore Bus Fleet</h3>
+                    <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                        Separate secure Boys & Girls in-campus hostels, 24/7 Wi-Fi, UCO Bank ATM, Health Center, Auditorium, and multi-route Indore city buses.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section></main>
+    <div data-component="footer"></div>
+    <div data-component="modals"></div>
+    <script src="components.js" defer></script>
+</body>
+</html>

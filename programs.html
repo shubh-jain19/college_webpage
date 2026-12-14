@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chameli Devi Group of Institutions, Indore - explore academics, campus life, placements and admissions.">
+    <title>Programs | Chameli Devi Group of Institutions</title>
+    <link rel="icon" type="image/png" href="assets/cdgi-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        royal: { 950: '#071024', 900: '#0B1630', 800: '#0F1D3A', 700: '#182C54' },
+                        saffron: { 400: '#FBBF24', 500: '#F59E0B', 600: '#D97706' },
+                        cyan: { 400: '#22D3EE', 500: '#06B6D4' }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 7s ease-in-out 2.5s infinite',
+                        'shimmer': 'shimmer 6s linear infinite',
+                        'marquee': 'marquee 28s linear infinite',
+                        'spin-slow': 'spin 22s linear infinite'
+                    },
+                    keyframes: {
+                        float: { '0%, 100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-14px)' } },
+                        shimmer: { '0%': { 'background-position': '0% 50%' }, '50%': { 'background-position': '100% 50%' }, '100%': { 'background-position': '0% 50%' } },
+                        marquee: { '0%': { transform: 'translateX(0%)' }, '100%': { transform: 'translateX(-50%)' } }
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-royal-950 text-slate-100 font-sans antialiased overflow-x-hidden selection:bg-saffron-400 selection:text-royal-950">
+    <div data-component="header"></div>
+    <main><section id="programs" class="py-20 sm:py-28 bg-royal-950 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Header -->
+            <div class="text-center max-w-3xl mx-auto reveal">
+                <span class="inline-block px-3.5 py-1.5 rounded-full bg-cyan-400/15 text-cyan-300 font-semibold text-xs uppercase tracking-wider mb-3">
+                    Interactive Course Explorer
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
+                    Discover Your Degree at CDGI Indore
+                </h2>
+                <p class="mt-4 text-slate-300 text-sm sm:text-base">
+                    Filter by constituent stream or search by keyword (e.g., "AI", "Pharma", "MBA", "LLB") to view syllabus highlights, eligibility, and admission pathways.
+                </p>
+            </div>
+
+            <!-- Filter Tabs & Live Search Bar -->
+            <div class="mt-10 flex flex-col lg:flex-row items-center justify-between gap-4 reveal">
+                <!-- Stream Tabs -->
+                <div id="course-tabs" class="flex flex-wrap items-center justify-center gap-2">
+                    <button data-stream="all" class="stream-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-saffron-400 text-royal-950 shadow-lg shadow-saffron-500/20 cursor-pointer transition-all">
+                        All Programs
+                    </button>
+                    <button data-stream="engineering" class="stream-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-slate-200 hover:text-white cursor-pointer transition-all">
+                        Engineering (CDGI)
+                    </button>
+                    <button data-stream="pharmacy" class="stream-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-slate-200 hover:text-white cursor-pointer transition-all">
+                        Pharmacy (CDIP)
+                    </button>
+                    <button data-stream="management" class="stream-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-slate-200 hover:text-white cursor-pointer transition-all">
+                        Management & Commerce (CDIPS)
+                    </button>
+                    <button data-stream="law" class="stream-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-slate-200 hover:text-white cursor-pointer transition-all">
+                        Law (CDIL)
+                    </button>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full lg:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input
+                        type="text"
+                        id="course-search"
+                        placeholder="Search B.Tech, MBA, B.Pharma..."
+                        class="w-full pl-10 pr-4 py-2.5 rounded-xl glass-panel text-sm text-white placeholder-slate-400 focus:outline-none focus:border-saffron-400"
+                    >
+                </div>
+            </div>
+
+            <!-- Dynamic Courses Grid -->
+            <div id="courses-grid" class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically via JavaScript -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="no-courses-msg" class="hidden text-center py-12 glass-panel rounded-3xl mt-8">
+                <i class="fa-solid fa-folder-open text-3xl text-saffron-400 mb-3"></i>
+                <p class="font-display font-bold text-lg text-white">No matching programs found</p>
+                <p class="text-sm text-slate-400 mt-1">Try clearing your search term or selecting "All Programs".</p>
+            </div>
+        </div>
+    </section></main>
+    <div data-component="footer"></div>
+    <div data-component="modals"></div>
+    <script src="components.js" defer></script>
+</body>
+</html>

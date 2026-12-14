@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chameli Devi Group of Institutions, Indore - explore academics, campus life, placements and admissions.">
+    <title>Institutes | Chameli Devi Group of Institutions</title>
+    <link rel="icon" type="image/png" href="assets/cdgi-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        royal: { 950: '#071024', 900: '#0B1630', 800: '#0F1D3A', 700: '#182C54' },
+                        saffron: { 400: '#FBBF24', 500: '#F59E0B', 600: '#D97706' },
+                        cyan: { 400: '#22D3EE', 500: '#06B6D4' }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 7s ease-in-out 2.5s infinite',
+                        'shimmer': 'shimmer 6s linear infinite',
+                        'marquee': 'marquee 28s linear infinite',
+                        'spin-slow': 'spin 22s linear infinite'
+                    },
+                    keyframes: {
+                        float: { '0%, 100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-14px)' } },
+                        shimmer: { '0%': { 'background-position': '0% 50%' }, '50%': { 'background-position': '100% 50%' }, '100%': { 'background-position': '0% 50%' } },
+                        marquee: { '0%': { transform: 'translateX(0%)' }, '100%': { transform: 'translateX(-50%)' } }
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-royal-950 text-slate-100 font-sans antialiased overflow-x-hidden selection:bg-saffron-400 selection:text-royal-950">
+    <div data-component="header"></div>
+    <main><section id="institutes" class="py-20 sm:py-24 bg-royal-900 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="inline-block px-3.5 py-1.5 rounded-full bg-saffron-400/15 text-saffron-400 font-semibold text-xs uppercase tracking-wider mb-3">
+                    Academic Ecosystem
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
+                    Four Specialized Constituent Institutes
+                </h2>
+                <p class="mt-4 text-slate-300 text-sm sm:text-base">
+                    Hover over each constituent institute card to interact with our 3D spotlight surface and jump directly to its degree programs.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+
+                <!-- Institute 1: CDGI Engineering & Technology -->
+                <div class="tilt-card reveal glass-panel rounded-3xl p-7 sm:p-8 border border-white/10 hover:border-saffron-400/50 flex flex-col justify-between">
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3 py-1 rounded-full bg-saffron-400/15 text-saffron-400 text-xs font-bold">AICTE & RGPV Affiliated</span>
+                            <div class="w-12 h-12 rounded-2xl bg-saffron-400/20 text-saffron-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl text-white">
+                            Chameli Devi Group of Institutions (CDGI)
+                        </h3>
+                        <p class="text-xs font-semibold text-cyan-400 uppercase tracking-wider mt-1">School of Engineering & Technology</p>
+                        <p class="text-sm text-slate-300 mt-4 leading-relaxed">
+                            Flagship engineering institute offering <strong>B.Tech</strong> in CSE, IT, AI & Data Science, AI & Machine Learning, Electronics & Communication (ECE), Mechanical, and Civil Engineering, alongside <strong>M.Tech (CSE & Data Science)</strong> and <strong>MCA</strong>.
+                        </p>
+                    </div>
+                    <div class="relative z-10 mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+                        <button onclick="filterAndScroll('engineering')" class="text-sm font-display font-bold text-saffron-400 hover:text-saffron-300 inline-flex items-center gap-2 cursor-pointer">
+                            <span>View Engineering Courses</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                        <span class="text-xs text-slate-400">JEE Main / MP DTE</span>
+                    </div>
+                </div>
+
+                <!-- Institute 2: CDIP Pharmacy -->
+                <div class="tilt-card reveal glass-panel rounded-3xl p-7 sm:p-8 border border-white/10 hover:border-cyan-400/50 flex flex-col justify-between" style="transition-delay: 100ms;">
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3 py-1 rounded-full bg-cyan-400/15 text-cyan-300 text-xs font-bold">PCI Approved & RGPV</span>
+                            <div class="w-12 h-12 rounded-2xl bg-cyan-400/20 text-cyan-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-flask-vial"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl text-white">
+                            Chameli Devi Institute of Pharmacy (CDIP)
+                        </h3>
+                        <p class="text-xs font-semibold text-saffron-400 uppercase tracking-wider mt-1">Pharmaceutical Sciences & Drug Research</p>
+                        <p class="text-sm text-slate-300 mt-4 leading-relaxed">
+                            Approved by the Pharmacy Council of India (PCI), equipped with modern pharmacology, pharmaceutics, and analytical instrumentation labs offering <strong>D.Pharma</strong>, <strong>B.Pharma</strong>, and <strong>M.Pharma (Pharmaceutics)</strong>.
+                        </p>
+                    </div>
+                    <div class="relative z-10 mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+                        <button onclick="filterAndScroll('pharmacy')" class="text-sm font-display font-bold text-cyan-400 hover:text-cyan-300 inline-flex items-center gap-2 cursor-pointer">
+                            <span>View Pharmacy Courses</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                        <span class="text-xs text-slate-400">GPAT / Merit Pathway</span>
+                    </div>
+                </div>
+
+                <!-- Institute 3: CDIPS Professional Studies -->
+                <div class="tilt-card reveal glass-panel rounded-3xl p-7 sm:p-8 border border-white/10 hover:border-saffron-400/50 flex flex-col justify-between" style="transition-delay: 200ms;">
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3 py-1 rounded-full bg-saffron-400/15 text-saffron-400 text-xs font-bold">AICTE & DAVV Indore</span>
+                            <div class="w-12 h-12 rounded-2xl bg-saffron-400/20 text-saffron-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl text-white">
+                            Chameli Devi Institute of Professional Studies (CDIPS)
+                        </h3>
+                        <p class="text-xs font-semibold text-cyan-400 uppercase tracking-wider mt-1">Management, Commerce & Computer Applications</p>
+                        <p class="text-sm text-slate-300 mt-4 leading-relaxed">
+                            Affiliated with Devi Ahilya Vishwavidyalaya (DAVV), Indore, cultivating corporate leaders and entrepreneurs through <strong>BBA (General & Foreign Trade)</strong>, <strong>BCA</strong>, <strong>B.Com</strong>, and <strong>MBA (Full-Time, Marketing, Financial Administration)</strong>.
+                        </p>
+                    </div>
+                    <div class="relative z-10 mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+                        <button onclick="filterAndScroll('management')" class="text-sm font-display font-bold text-saffron-400 hover:text-saffron-300 inline-flex items-center gap-2 cursor-pointer">
+                            <span>View Management & IT Courses</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                        <span class="text-xs text-slate-400">CMAT / DAVV CET / Merit</span>
+                    </div>
+                </div>
+
+                <!-- Institute 4: CDIL Law -->
+                <div class="tilt-card reveal glass-panel rounded-3xl p-7 sm:p-8 border border-white/10 hover:border-cyan-400/50 flex flex-col justify-between" style="transition-delay: 300ms;">
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3 py-1 rounded-full bg-cyan-400/15 text-cyan-300 text-xs font-bold">BCI Approved & DAVV</span>
+                            <div class="w-12 h-12 rounded-2xl bg-cyan-400/20 text-cyan-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-scale-balanced"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl text-white">
+                            Chameli Devi Institute of Law (CDIL)
+                        </h3>
+                        <p class="text-xs font-semibold text-saffron-400 uppercase tracking-wider mt-1">Legal Studies, Moot Court & Constitutional Research</p>
+                        <p class="text-sm text-slate-300 mt-4 leading-relaxed">
+                            Approved by the Bar Council of India (BCI) with dedicated Moot Court halls and legal aid clinics, offering <strong>LL.B. Hons (3 Years)</strong>, integrated <strong>B.A. LL.B. Hons (5 Years)</strong>, <strong>B.B.A. LL.B. Hons (5 Years)</strong>, and <strong>LL.M.</strong>
+                        </p>
+                    </div>
+                    <div class="relative z-10 mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+                        <button onclick="filterAndScroll('law')" class="text-sm font-display font-bold text-cyan-400 hover:text-cyan-300 inline-flex items-center gap-2 cursor-pointer">
+                            <span>View Law Programs</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                        <span class="text-xs text-slate-400">CLAT / Merit Admission</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section></main>
+    <div data-component="footer"></div>
+    <div data-component="modals"></div>
+    <script src="components.js" defer></script>
+</body>
+</html>
