@@ -449,6 +449,7 @@ function initializeSharedInteractions() {
 function initializeParticles(canvas, context) {
     let particles = [];
     const mouse = { x: null, y: null, radius: 140 };
+    const emeraldTheme = document.body.classList.contains('emerald-theme');
     const resize = () => {
         canvas.width = canvas.offsetWidth;
         canvas.height = canvas.offsetHeight;
@@ -458,7 +459,9 @@ function initializeParticles(canvas, context) {
             size: Math.random() * 2 + 1,
             vx: (Math.random() - 0.5) * 0.65,
             vy: (Math.random() - 0.5) * 0.65,
-            color: Math.random() > 0.45 ? 'rgba(251, 191, 36, 0.65)' : 'rgba(34, 211, 238, 0.65)'
+            color: emeraldTheme
+                ? (Math.random() > 0.45 ? 'rgba(217, 119, 6, 0.45)' : 'rgba(16, 185, 129, 0.35)')
+                : (Math.random() > 0.45 ? 'rgba(251, 191, 36, 0.65)' : 'rgba(34, 211, 238, 0.65)')
         }));
     };
     const animate = () => {
@@ -489,7 +492,9 @@ function initializeParticles(canvas, context) {
                 const distance = Math.sqrt(dx * dx + dy * dy);
                 if (distance < 125) {
                     context.beginPath();
-                    context.strokeStyle = `rgba(148, 163, 184, ${0.18 * (1 - distance / 125)})`;
+                    context.strokeStyle = emeraldTheme
+                        ? `rgba(6, 78, 59, ${0.18 * (1 - distance / 125)})`
+                        : `rgba(148, 163, 184, ${0.18 * (1 - distance / 125)})`;
                     context.lineWidth = 0.8;
                     context.moveTo(particle.x, particle.y);
                     context.lineTo(other.x, other.y);
@@ -502,7 +507,9 @@ function initializeParticles(canvas, context) {
                 const distance = Math.sqrt(dx * dx + dy * dy);
                 if (distance < 150) {
                     context.beginPath();
-                    context.strokeStyle = `rgba(251, 191, 36, ${0.32 * (1 - distance / 150)})`;
+                    context.strokeStyle = emeraldTheme
+                        ? `rgba(217, 119, 6, ${0.45 * (1 - distance / 150)})`
+                        : `rgba(251, 191, 36, ${0.32 * (1 - distance / 150)})`;
                     context.lineWidth = 1;
                     context.moveTo(particle.x, particle.y);
                     context.lineTo(mouse.x, mouse.y);
